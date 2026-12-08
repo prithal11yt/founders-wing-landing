@@ -36,6 +36,14 @@ export function verifyToken(token: string): LeadsSession | null {
     if (payload.role !== "admin" && payload.role !== "team") return null
     const role: LeadsRole = payload.role
 
+    // A team session only lasts while its email is still the configured team login.
+    // Changing or removing TEAM_EMAIL is how someone's access is taken away: without
+    // this check their existing cookie would keep working for up to 30 days.
+    if (role === "team") {
+      const teamEmail = process.env.TEAM_EMAIL?.trim().toLowerCase()
+      if (!teamEmail || payload.email.toLowerCase() !== teamEmail) return null
+    }
+
     return { email: payload.email, role, iat: payload.iat, start: payload.start ?? payload.iat }
   } catch {
     return null
