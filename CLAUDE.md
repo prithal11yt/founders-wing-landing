@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture
 
-Next.js 16 (app router) + React 19 landing page for the Founders Wing AI-first founder community, deployed on **Vercel** (not Netlify — `netlify.toml` exists but is unused; push to `main` = auto-deploy).
+Next.js 16 (app router) + React 19 landing page for the Founders Wing AI-first founder community, hosted on a **Hostinger VPS** since 16 Nov 2026 (nginx + pm2; see `deploy/hostinger/README.md`). A cron job on the server deploys every push to `main` within about 2 minutes. Vercel still builds each push as a fallback copy, and `netlify.toml` is unused.
 
 ### Stack
 - **Styling**: Tailwind CSS v4 via `@tailwindcss/postcss` — config is in `app/globals.css`, not a separate tailwind.config file
@@ -85,4 +85,4 @@ Hand-researched list of grants, schemes, loans and credits in `lib/grants/data.j
 - `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` — Needed by the events relevance check and the lead qualifier
 
 ### Build config
-`next.config.mjs` ignores TypeScript build errors and uses unoptimized images. `netlify.toml` exists but deployment is on Vercel — ignore it.
+`next.config.mjs` ignores TypeScript build errors and uses unoptimized images. Production runs on the Hostinger VPS; secrets live only in `/var/www/fw-site/.env.production` there. `netlify.toml` is unused.
