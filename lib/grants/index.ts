@@ -63,7 +63,7 @@ export const KIND_LABELS: Record<GrantKind, string> = {
 const KIND_HUBS: Partial<Record<GrantKind, { h1: string; title: string; intro: string }>> = {
   credits: { h1: 'Free cloud and AI credits for Indian startups', title: 'Free Cloud and AI Credits for Indian Startups', intro: 'Programmes that give startups credits for cloud hosting and AI tools. You do not repay them, though each has its own rules on who qualifies.' },
   grant: { h1: 'Startup grants in India', title: 'Startup Grants in India', intro: 'Money you are not expected to pay back, from government bodies and foundations. Check each scheme\'s conditions, since most pay in stages against milestones.' },
-  loan: { h1: 'Government loans for startups in India', title: 'Government Loans for Startups in India', intro: 'Loan schemes backed by the government, usually through a bank. You repay these, so they suit a business that already has a way to earn.' },
+  loan: { h1: 'Government loans for MSMEs and startups in India', title: 'MSME Loans and Government Loan Schemes for Startups in India', intro: 'Government-backed loan schemes for small businesses and startups, such as MUDRA, PMEGP and the CGTMSE guarantee. You apply through a bank or lender and repay with interest, so they suit a business that already has a way to earn.' },
   'seed-funding': { h1: 'Seed funding schemes for startups in India', title: 'Seed Funding Schemes for Startups in India', intro: 'Early money from public programmes. Some are grants and others are debt or convertible, so each page says which it is.' },
 }
 
@@ -142,10 +142,14 @@ export function stateHub(state: string): GrantHub | null {
   return hub({ path: `/grants/state/${state}`, title: `Startup Grants and Schemes in ${name}`, description: `${grants.length === 1 ? 'A startup scheme' : `${grants.length} startup schemes`} for founders in ${name}, with amounts, eligibility and how to apply.`, h1: `Startup grants and schemes in ${name}`, intro: `Schemes for startups in ${name}, as published on their official pages. Central government schemes may be open to you as well, so look at those too.`, crumbs: [crumb, { name, href: `/grants/state/${state}` }], grants, min: INDEX_MIN_STATE_GRANTS })
 }
 
+const BANK_LINKED_SUBSIDIES = ['prime-ministers-employment-generation-programme']
+
 export function kindHub(kind: string): GrantHub | null {
   const copy = KIND_HUBS[kind as GrantKind]
   if (!copy) return null
-  const grants = LISTED.filter(g => g.kind === kind)
+  // People looking for an MSME loan also want bank-linked subsidies and the collateral-free guarantees.
+  const inHub = (g: Grant) => g.kind === kind || (kind === 'loan' && (g.kind === 'credit-guarantee' || BANK_LINKED_SUBSIDIES.includes(g.slug)))
+  const grants = LISTED.filter(inHub)
   return hub({ path: `/grants/type/${kind}`, title: copy.title, description: `${grants.length} options. ${copy.intro.split('. ')[0]}.`, h1: copy.h1, intro: copy.intro, crumbs: [crumb, { name: KIND_LABELS[kind as GrantKind], href: `/grants/type/${kind}` }], grants })
 }
 
@@ -185,13 +189,13 @@ export function grantHubJsonLd(h: GrantHub) {
   return { '@context': 'https://schema.org', '@graph': graph }
 }
 
-export function grantJsonLd(g: Grant, title: string, description: string) {
+export function grantJsonLd(g: Grant, title: string, description: string, guide?: { checkedOn: string; faqs: { q: string; a: string }[] }) {
   const url = `${SITE_URL}/grants/${g.slug}`
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      breadcrumbs([crumb, { name: g.shortName ?? g.name, href: `/grants/${g.slug}` }]),
-      { '@type': 'Article', headline: title, description, url, mainEntityOfPage: url, dateModified: g.checkedOn, author: { '@type': 'Organization', name: 'Founders Wing', url: SITE_URL }, publisher: { '@type': 'Organization', name: 'Founders Wing', url: SITE_URL } },
-    ],
-  }
+  const modified = guide && guide.checkedOn > g.checkedOn ? guide.checkedOn : g.checkedOn
+  const graph: Record<string, unknown>[] = [
+    breadcrumbs([crumb, { name: g.shortName ?? g.name, href: `/grants/${g.slug}` }]),
+    { '@type': 'Article', headline: title, description, url, mainEntityOfPage: url, dateModified: modified, author: { '@type': 'Organization', name: 'Founders Wing', url: SITE_URL }, publisher: { '@type': 'Organization', name: 'Founders Wing', url: SITE_URL } },
+  ]
+  if (guide?.faqs.length) graph.push({ '@type': 'FAQPage', mainEntity: guide.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })
+  return { '@context': 'https://schema.org', '@graph': graph }
 }

@@ -1,0 +1,1204 @@
+[
+ {
+  "slug": "credit-guarantee-fund-trust-micro-small-enterprises",
+  "title": "CGTMSE Scheme: Collateral-Free MSME Loans up to ₹10 Crore",
+  "description": "How CGTMSE lets banks lend to micro and small businesses without collateral: eligibility, guarantee cover of 75% to 90%, fees from 0.37% and how to get it.",
+  "h1": "CGTMSE scheme: collateral-free loans for micro and small businesses",
+  "intro": "CGTMSE (Credit Guarantee Fund Trust for Micro and Small Enterprises) is a government guarantee that lets banks lend to micro and small businesses without collateral or a third-party guarantee. It does not lend you money: it promises your bank part of the loss if you default, which makes the bank more willing to lend. Here is who it covers, how much, what it costs and how to get a CGTMSE loan, checked against CGTMSE's scheme document (updated April 2026), its circulars and PIB.",
+  "sections": [
+   {
+    "id": "how-it-works",
+    "heading": "How a CGTMSE loan works",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "You never apply to CGTMSE yourself. You apply for a business loan at a bank or lender registered with CGTMSE (a member lending institution). The lender appraises and sanctions the loan under its own rules, then applies to CGTMSE for guarantee cover and pays an annual guarantee fee. CGTMSE does not re-check the lender's decision."
+     },
+     {
+      "type": "p",
+      "text": "If the loan later goes bad, CGTMSE pays the lender an agreed share of the loss. You still owe the full amount: a guarantee payout does not cancel your debt, and the lender keeps trying to recover it. Lenders also get the right to list defaulting borrowers on CGTMSE's website."
+     }
+    ]
+   },
+   {
+    "id": "eligibility",
+    "heading": "CGTMSE eligibility",
+    "blocks": [
+     {
+      "type": "ul",
+      "items": [
+       "New or existing micro and small enterprises in manufacturing or services. Retail and wholesale trade and educational or training institutions are also covered",
+       "Medium enterprises, agriculture, self-help groups and joint liability groups are not covered",
+       "Udyam registration is mandatory, and PAN is needed for loans above ₹5 lakh",
+       "The loan must be given without collateral or a third-party guarantee. Under the hybrid option, a bank can take collateral for part of the loan and cover the unsecured part",
+       "Personal guarantees from the proprietor, partners, promoter directors or co-borrowers are allowed and do not count as third-party guarantees",
+       "Primary security (the assets bought with the loan, stock or receivables) is still required",
+       "Loans above ₹50 lakh need an investment-grade internal rating from the lender. A loan that is already an NPA cannot be covered"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amount",
+    "heading": "How much CGTMSE covers",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Since 1 April 2025, the ceiling is ₹10 crore per borrower for loans from public, private and foreign banks. It is lower for other lenders."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Lender",
+       "Maximum loan covered per borrower"
+      ],
+      "rows": [
+       [
+        "Public sector, private and foreign banks",
+        "₹10 crore"
+       ],
+       [
+        "Small finance banks, regional rural banks, co-operative banks, state financial institutions",
+        "₹2 crore"
+       ],
+       [
+        "NBFCs (under a separate scheme, CGS-II)",
+        "₹5 crore"
+       ],
+       [
+        "Microfinance institutions",
+        "₹50 lakh"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "The guarantee covers a share of the amount in default, depending on who you are and how much you borrow:"
+     },
+     {
+      "type": "table",
+      "head": [
+       "Borrower",
+       "Guarantee cover"
+      ],
+      "rows": [
+       [
+        "Women entrepreneurs, and businesses promoted by Agniveers",
+        "90%"
+       ],
+       [
+        "SC/ST entrepreneurs, persons with disability, transgender entrepreneurs, businesses in aspirational districts, ZED-certified businesses",
+        "85%"
+       ],
+       [
+        "Micro enterprises borrowing up to ₹5 lakh",
+        "85%"
+       ],
+       [
+        "Businesses in the North East, Jammu and Kashmir and Ladakh, up to ₹50 lakh",
+        "80%"
+       ],
+       [
+        "Everyone else",
+        "75%"
+       ]
+      ],
+      "caption": "Businesses in RBI's credit-deficient districts get 5 percentage points more. Rates apply to guarantees approved from 1 April 2025."
+     },
+     {
+      "type": "p",
+      "text": "The ₹10 crore cap counts all your loans together, even from different lenders. Term loans and working capital, including bank guarantees and letters of credit, can be covered."
+     }
+    ]
+   },
+   {
+    "id": "fees",
+    "heading": "CGTMSE guarantee fee",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "CGTMSE sets no interest rate: any rate the bank charges within RBI guidelines is allowed. The cost of the guarantee is an annual guarantee fee, which the lender pays to CGTMSE and may recover from you, at its discretion."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Your total loan exposure",
+       "Standard annual fee"
+      ],
+      "rows": [
+       [
+        "Up to ₹10 lakh",
+        "0.37%"
+       ],
+       [
+        "Above ₹10 lakh to ₹50 lakh",
+        "0.55%"
+       ],
+       [
+        "Above ₹50 lakh to ₹1 crore",
+        "0.60%"
+       ],
+       [
+        "Above ₹1 crore to ₹2 crore",
+        "0.85%"
+       ],
+       [
+        "Above ₹2 crore to ₹5 crore",
+        "1.00%"
+       ],
+       [
+        "Above ₹5 crore to ₹8 crore",
+        "1.10%"
+       ],
+       [
+        "Above ₹8 crore to ₹10 crore",
+        "1.20%"
+       ]
+      ],
+      "caption": "Standard rates for guarantees approved or renewed from 1 April 2025. The fee includes GST."
+     },
+     {
+      "type": "ul",
+      "items": [
+       "Year one is charged on the guaranteed amount; later years on the amount still outstanding",
+       "The rate also depends on your lender's track record with CGTMSE: lenders with good portfolios get 10% off, and high-risk or new lenders pay up to 70% more. So the same loan can cost a different fee at different banks",
+       "Concessions of 10% each apply for social category (women, SC/ST, persons with disability, Agniveers, transgender entrepreneurs), location (North East, J&K, Ladakh, aspirational and credit-deficient districts) and ZED certification, up to 30% in total"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "apply",
+    "heading": "How to get a CGTMSE loan",
+    "blocks": [
+     {
+      "type": "ol",
+      "items": [
+       "Get Udyam registration if you do not have it, and keep your PAN ready",
+       "Approach a bank or lender registered with CGTMSE for a term loan or working capital. CGTMSE's website lists member lenders",
+       "Ask the lender to consider the loan under CGTMSE, without collateral. The lender asks for its own documents, usually KYC, business proof, bank statements, financials and a project report",
+       "The lender appraises and sanctions the loan under its own process",
+       "After sanction or disbursement, the lender applies for CGTMSE cover and pays the first annual fee within 30 days"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Separately from CGTMSE, RBI rules already bar banks from taking collateral on loans of up to ₹20 lakh to micro and small enterprises. For larger loans, CGTMSE is what lets a bank lend without collateral."
+     },
+     {
+      "type": "note",
+      "text": "CGTMSE warns about lookalike websites and agents. You do not pay CGTMSE or any agent to get covered; the fee is handled by your lender."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "What is the CGTMSE scheme?",
+    "a": "A credit guarantee run by the Ministry of MSME and SIDBI. It guarantees part of a lender's loan to a micro or small business, so the lender can lend without collateral or a third-party guarantee."
+   },
+   {
+    "q": "Can I apply to CGTMSE directly?",
+    "a": "No. You apply for a loan at a bank or lender registered with CGTMSE. If the lender sanctions it, the lender applies for the guarantee and pays the fee."
+   },
+   {
+    "q": "What is the maximum loan under CGTMSE?",
+    "a": "₹10 crore per borrower for loans from public, private and foreign banks, from 1 April 2025. Small finance banks, RRBs and co-operative banks can cover up to ₹2 crore, NBFCs ₹5 crore and microfinance institutions ₹50 lakh."
+   },
+   {
+    "q": "What is the CGTMSE guarantee fee?",
+    "a": "An annual fee from 0.37% for loans up to ₹10 lakh to 1.20% for ₹8 to ₹10 crore, adjusted by the lender's risk rating and by concessions of up to 30%. The lender pays it and may recover it from you."
+   },
+   {
+    "q": "Is the CGTMSE loan interest rate lower?",
+    "a": "Not by rule. CGTMSE sets no interest rate; the bank charges its own rate within RBI guidelines. The guarantee mainly removes the need for collateral."
+   },
+   {
+    "q": "Can a trader or retailer get a CGTMSE loan?",
+    "a": "Yes. Retail and wholesale trade are eligible activities, treated the same as manufacturing and services for ceiling, cover and fee."
+   },
+   {
+    "q": "Can a startup get a CGTMSE loan?",
+    "a": "Yes, if it is a micro or small enterprise with Udyam registration and a registered lender agrees to lend. DPIIT-recognised startups can also look at the separate Credit Guarantee Scheme for Startups."
+   },
+   {
+    "q": "If CGTMSE pays the bank, do I still have to repay?",
+    "a": "Yes. The guarantee protects the lender, not you. The bank continues to recover the full amount from you, and defaulters can be listed on CGTMSE's website."
+   },
+   {
+    "q": "How much do women entrepreneurs get covered?",
+    "a": "90% of the amount in default, for loans up to the full ₹10 crore ceiling, plus a 10% concession on the guarantee fee."
+   }
+  ],
+  "sources": [
+   {
+    "label": "CGTMSE: scheme document CGS-I, updated 1 April 2026, fees and FAQs",
+    "url": "https://www.cgtmse.in/"
+   },
+   {
+    "label": "CGTMSE Circular 250/2024-25: ceiling raised to ₹10 crore from 1 April 2025 (PDF)",
+    "url": "https://www.cgtmse.in/Default/ViewFile/?id=1742382157365_Circular%20No.%202502024-25%205cr%20to%2010%20cr.pdf&path=Circular"
+   },
+   {
+    "label": "PIB, 23 July 2026: Lok Sabha reply on the credit guarantee scheme",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2288366"
+   }
+  ],
+  "checkedOn": "2026-12-09"
+ },
+ {
+  "slug": "pradhan-mantri-mudra-yojana",
+  "title": "Mudra Loan: Eligibility, Interest Rate, Documents, Apply Online",
+  "description": "Mudra loans up to ₹20 lakh with no collateral: Shishu, Kishor, Tarun and Tarun Plus. Who is eligible, the interest rate, documents needed and how to apply online.",
+  "h1": "Mudra loan: eligibility, interest rate and how to apply",
+  "intro": "A Mudra loan is a business loan of up to ₹20 lakh under the Pradhan Mantri MUDRA Yojana (PMMY), given by banks, NBFCs and microfinance lenders to small non-farm businesses. There is no collateral and no subsidy, and the lender sets the interest rate. Here is who qualifies, what you need and how to apply online, checked against MUDRA, JanSamarth, myScheme and RBI pages.",
+  "sections": [
+   {
+    "id": "amount",
+    "heading": "Mudra loan amount: Shishu, Kishor, Tarun and Tarun Plus",
+    "blocks": [
+     {
+      "type": "table",
+      "head": [
+       "Category",
+       "Loan amount",
+       "Who can take it"
+      ],
+      "rows": [
+       [
+        "Shishu",
+        "Up to ₹50,000",
+        "Anyone eligible, usually a very small or new business"
+       ],
+       [
+        "Kishor",
+        "Above ₹50,000, up to ₹5 lakh",
+        "Anyone eligible"
+       ],
+       [
+        "Tarun",
+        "Above ₹5 lakh, up to ₹10 lakh",
+        "Anyone eligible"
+       ],
+       [
+        "Tarun Plus",
+        "Above ₹10 lakh, up to ₹20 lakh",
+        "Only borrowers who took a Tarun loan and repaid it"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Tarun Plus has been in force since 24 October 2024, when the limit was raised from ₹10 lakh to ₹20 lakh. A first-time borrower cannot start at Tarun Plus."
+     },
+     {
+      "type": "p",
+      "text": "The money can be a term loan for equipment or other assets, an overdraft or cash-credit limit for working capital, or a mix of both. It is for running or growing a business, not for personal or household spending."
+     },
+     {
+      "type": "note",
+      "text": "There is no subsidy on a Mudra loan. You repay the full amount with interest. Anyone who promises a Mudra 'subsidy' or a waiver for a fee is not telling the truth."
+     }
+    ]
+   },
+   {
+    "id": "eligibility",
+    "heading": "Mudra loan eligibility",
+    "blocks": [
+     {
+      "type": "ul",
+      "items": [
+       "You are an Indian citizen with a plan for an income-earning, non-farm business: manufacturing, processing, trading or services",
+       "You need up to ₹20 lakh (above ₹10 lakh only if you already repaid a Tarun loan)",
+       "The business can be new or already running, as long as it is a micro enterprise",
+       "You are not a defaulter with any bank or financial institution and have a satisfactory credit record",
+       "You have the skills or experience the business needs. There is no fixed education requirement and no age limit on MUDRA's pages"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Activities allied to agriculture are covered, such as dairy, poultry, fishery, beekeeping, livestock rearing, food processing and agri-clinics. Crop loans and land improvement such as wells and irrigation are not. Vehicles, tractors and two-wheelers qualify only when used commercially, for example an auto-rickshaw, e-rickshaw or taxi."
+     },
+     {
+      "type": "p",
+      "text": "Typical Mudra borrowers include shops, salons, gyms, boutiques, tailors, repair shops, caterers, small food makers, transport operators and service businesses."
+     },
+     {
+      "type": "note",
+      "text": "Can a private limited company get a Mudra loan? Official PMMY pages list private and public limited companies as eligible borrowers, but the scheme is described as being for the non-corporate small-business segment. If your startup is a company, ask the lender before you apply."
+     }
+    ]
+   },
+   {
+    "id": "interest-rate",
+    "heading": "Mudra loan interest rate and charges",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "There is no fixed Mudra loan interest rate. MUDRA says interest rates are deregulated: each bank, NBFC or MFI sets its own rate within RBI guidelines and is told to keep it reasonable. So the rate you get depends on the lender, the loan size and your credit record. Compare offers from two or three lenders before you sign."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Cost",
+       "What the official pages say"
+      ],
+      "rows": [
+       [
+        "Interest rate",
+        "Set by the lender within RBI guidelines. No single Mudra rate exists"
+       ],
+       [
+        "Processing fee",
+        "Set by the lender. Most banks waive it for Shishu loans"
+       ],
+       [
+        "Your own contribution (margin)",
+        "Set by the lender's policy. Banks may not ask for margin on Shishu loans"
+       ],
+       [
+        "Collateral",
+        "None for loans up to ₹20 lakh (RBI rule for MSE loans sanctioned or renewed from 1 April 2026)"
+       ],
+       [
+        "Life insurance",
+        "Not mandatory"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Mudra loans are collateral-free because the government's Credit Guarantee Fund for Micro Units (CGFMU) guarantees the lender, not you. The lender still takes a charge on the assets you buy with the loan. Women borrowers may get better terms, since MUDRA says lenders 'may consider' extra facilities such as lower interest, but this is up to each lender."
+     },
+     {
+      "type": "p",
+      "text": "Repayment is in instalments matched to your business cash flow, sometimes with a moratorium at the start. The lender decides the tenure."
+     }
+    ]
+   },
+   {
+    "id": "documents",
+    "heading": "Documents required for a Mudra loan",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "These lists come from MUDRA's application forms and myScheme. They are indicative: your lender can ask for more, so check with them first."
+     },
+     {
+      "type": "p",
+      "text": "For a Shishu loan (up to ₹50,000):"
+     },
+     {
+      "type": "ul",
+      "items": [
+       "Identity proof: Aadhaar, Voter ID, PAN, driving licence or passport",
+       "Address proof: a utility bill or property tax receipt not older than 2 months, Voter ID, Aadhaar, passport or bank passbook",
+       "Two recent colour photographs (not older than 6 months)",
+       "A quotation for the machinery or items you will buy, with the supplier's details",
+       "Proof of the business's identity and address, if the business already exists"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "For Kishor, Tarun and Tarun Plus loans, add:"
+     },
+     {
+      "type": "ul",
+      "items": [
+       "Identity and address proof of all proprietors, partners or directors",
+       "SC, ST, OBC or minority certificate, if it applies",
+       "Business licences or registration certificates showing ownership and address (Udyam registration helps here)",
+       "Bank statement for the last six months from your existing bank, if any",
+       "For loans of ₹2 lakh and above: last two years' balance sheets with income tax or GST returns, and projected balance sheets",
+       "Sales achieved in the current financial year",
+       "A project report showing the business is technically and financially viable",
+       "Partnership deed, or Memorandum and Articles of Association for a company",
+       "A statement of assets and liabilities of the borrowers, if there is no third-party guarantee"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "apply",
+    "heading": "How to apply for a Mudra loan online",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "MUDRA itself does not lend. You apply to a lender, either online through the government's JanSamarth portal or at a bank branch. The bank sanctions and pays out the loan either way."
+     },
+     {
+      "type": "ol",
+      "items": [
+       "Go to jansamarth.in and choose Business Activity Loan, then Pradhan Mantri MUDRA Yojana",
+       "Check eligibility: answer a few questions, such as new or existing business, type of business, location, estimated project cost and how much you will put in yourself. The portal works out the loan you need",
+       "Register with your mobile number and fill in your details. Keep Aadhaar, PAN, Voter ID and bank statements ready, since some details are filled in automatically",
+       "Pick a lender from the offers shown and submit. You may get an in-principle digital approval",
+       "Track the application under 'My applications' on your dashboard. The bank then completes its checks, sanctions the loan and disburses it to your account"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "To apply offline, visit any bank, NBFC or MFI branch near you with the documents above. MUDRA publishes a one-page Shishu application form and a common form for Kishor and Tarun loans that banks use."
+     },
+     {
+      "type": "p",
+      "text": "How long does it take? MUDRA says a Shishu loan is normally processed in 7 to 10 days once the lender has complete information. Larger loans take longer because the lender assesses the project."
+     },
+     {
+      "type": "p",
+      "text": "If a bank refuses or delays, you can escalate to its regional or head office, or apply to another bank, NBFC or MFI in your area."
+     },
+     {
+      "type": "note",
+      "text": "MUDRA's website still mentions the Udyamimitra portal for online applications, but when we checked, Udyamimitra no longer listed Mudra and myScheme's 'Apply Now' sends you to JanSamarth. Use JanSamarth or a branch."
+     }
+    ]
+   },
+   {
+    "id": "mudra-card",
+    "heading": "What is a Mudra card?",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "A Mudra card is a RuPay debit card linked to the working-capital part of your Mudra loan. You can draw cash from ATMs and pay at card machines up to your limit, and pay money back whenever you have surplus cash, which cuts the interest you pay. Ask your lender whether they issue one with your loan."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "What is the interest rate on a Mudra loan?",
+    "a": "There is no fixed rate. MUDRA says rates are deregulated and each lender sets a reasonable rate within RBI guidelines, so it varies by bank, loan size and your credit record. Compare offers from a few lenders."
+   },
+   {
+    "q": "How much loan can I get under Mudra?",
+    "a": "Up to ₹50,000 (Shishu), up to ₹5 lakh (Kishor), up to ₹10 lakh (Tarun), and up to ₹20 lakh (Tarun Plus) for those who have already taken and repaid a Tarun loan."
+   },
+   {
+    "q": "Is a Mudra loan free or a subsidy?",
+    "a": "No. MUDRA states there is no subsidy under PMMY. You repay the full loan with interest. It is easier to get because it needs no collateral."
+   },
+   {
+    "q": "Do I need collateral or a guarantor for a Mudra loan?",
+    "a": "No collateral is needed. RBI bars banks from taking collateral on MSE loans up to ₹20 lakh sanctioned or renewed from 1 April 2026, and a government guarantee fund (CGFMU) covers the lender. The lender still takes a charge on assets bought with the loan."
+   },
+   {
+    "q": "Can I get a Mudra loan to start a new business?",
+    "a": "Yes. Both new and existing micro businesses qualify, as long as the activity is non-farm and earns income. You will need a sensible plan and, for larger loans, a project report."
+   },
+   {
+    "q": "Can a private limited company apply for a Mudra loan?",
+    "a": "Official PMMY pages list private and public limited companies as eligible, but the scheme targets non-corporate small businesses. Ask your lender before applying if your startup is a company."
+   },
+   {
+    "q": "Is a PAN card or ITR compulsory for a Mudra loan?",
+    "a": "MUDRA says PAN is not compulsory, though you must meet the lender's KYC rules. Income tax returns are generally not asked for small loans, but for loans of ₹2 lakh and above lenders may ask for balance sheets and tax returns."
+   },
+   {
+    "q": "Where do I apply for a Mudra loan online?",
+    "a": "On jansamarth.in, the government's credit portal, under Business Activity Loan. You check eligibility, apply, choose a lender and track the application there. You can also apply at any bank, NBFC or MFI branch."
+   },
+   {
+    "q": "Should I pay an agent to get a Mudra loan?",
+    "a": "No. MUDRA says it has no agents or middlemen, and JanSamarth never asks applicants for any payment. Do not scan QR codes or pay anyone who promises to get your loan approved."
+   },
+   {
+    "q": "Is Mudra loan available for a vehicle?",
+    "a": "Yes, but only for commercial use, such as an auto-rickshaw, e-rickshaw, taxi, goods vehicle or a two-wheeler used for business. A vehicle for personal use does not qualify."
+   }
+  ],
+  "sources": [
+   {
+    "label": "MUDRA: home page, FAQs and Offerings (mudra.org.in)",
+    "url": "https://www.mudra.org.in/"
+   },
+   {
+    "label": "MUDRA: application forms and Tarun Plus gazette (PMMY bankers' kit)",
+    "url": "https://www.mudra.org.in/Home/PMMYBankersKit"
+   },
+   {
+    "label": "JanSamarth: PMMY business activity loan",
+    "url": "https://www.jansamarth.in/business-loan-pradhan-mantri-mudra-yojana-scheme"
+   },
+   {
+    "label": "myScheme: Pradhan Mantri MUDRA Yojana",
+    "url": "https://www.myscheme.gov.in/schemes/pmmy"
+   },
+   {
+    "label": "RBI Master Direction on lending to MSMEs (collateral rule)",
+    "url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=11060"
+   },
+   {
+    "label": "PIB, 8 April 2026: 11 years of Mudra Yojana",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2249915"
+   }
+  ],
+  "checkedOn": "2026-12-09"
+ },
+ {
+  "slug": "prime-ministers-employment-generation-programme",
+  "title": "PMEGP Loan: Subsidy, Eligibility, Documents and Apply Online",
+  "description": "PMEGP gives a 15% to 35% subsidy on bank loans for new micro units, up to ₹50 lakh in manufacturing. Eligibility, subsidy table, documents and the new online portal.",
+  "h1": "PMEGP loan: subsidy, eligibility and how to apply online",
+  "intro": "PMEGP (Prime Minister's Employment Generation Programme) helps you set up a new non-farm micro business with a bank loan plus a government subsidy of 15% to 35% of the project cost. It is run by the Ministry of MSME through KVIC, state KVIBs and District Industries Centres. Here is how much you can get, who qualifies, what to upload and how to apply on the new PMEGP portal, checked against the 2023 PMEGP guidelines, the portal and PIB.",
+  "sections": [
+   {
+    "id": "subsidy",
+    "heading": "PMEGP subsidy: how much you get",
+    "blocks": [
+     {
+      "type": "table",
+      "head": [
+       "Category",
+       "Your own contribution",
+       "Subsidy in a city or town (urban)",
+       "Subsidy in a village (rural)"
+      ],
+      "rows": [
+       [
+        "General",
+        "10% of project cost",
+        "15%",
+        "25%"
+       ],
+       [
+        "Special category",
+        "5% of project cost",
+        "25%",
+        "35%"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Special category covers SC, ST, OBC, minorities, women, ex-servicemen, transgender persons, persons with disabilities, and applicants in the North East, aspirational districts, and hill and border areas. An area is rural if it falls under a panchayat and urban if it falls under a municipality."
+     },
+     {
+      "type": "p",
+      "text": "The bank lends the rest of the project cost: 90% for general category and 95% for special category. The subsidy is calculated on a project cost of up to ₹50 lakh in manufacturing and ₹20 lakh in business or service. You can borrow more, but no subsidy is paid on the extra."
+     },
+     {
+      "type": "p",
+      "text": "Example (our arithmetic from the table, not an official figure): a woman setting up a ₹10 lakh manufacturing unit in a village puts in ₹50,000. The bank lends ₹9.5 lakh, and the subsidy is 35% of ₹10 lakh, or ₹3.5 lakh."
+     },
+     {
+      "type": "p",
+      "text": "Working capital can be up to 40% of the project cost in manufacturing and up to 60% in service or trading. The cost of land cannot be included, though rent for a workshed for up to 3 years can."
+     }
+    ]
+   },
+   {
+    "id": "eligibility",
+    "heading": "PMEGP loan eligibility",
+    "blocks": [
+     {
+      "type": "ul",
+      "items": [
+       "Any individual above 18 years. There is no upper age limit and no income ceiling",
+       "Class VIII pass is needed only for projects above ₹10 lakh in manufacturing or above ₹5 lakh in business or service. Smaller projects need no education qualification",
+       "The project must be new and set up under PMEGP. Existing units, expansions, and units that already got a government subsidy (including under MUDRA or PMRY) are not eligible",
+       "The project must include capital expenditure. Projects with only working capital are not eligible",
+       "Only one person per family can get PMEGP. The guidelines define family as self and spouse; the portal's eligibility page also counts unmarried children",
+       "The unit must register on the Udyam portal before it is physically verified"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Pure trading shops are allowed only in the North East, Left Wing Extremism-affected districts and the Andaman and Nicobar Islands. Elsewhere, a shop is allowed only if it sells Khadi or village-industry products or is backed by your own manufacturing or service activity, and trading projects are capped at ₹20 lakh."
+     },
+     {
+      "type": "p",
+      "text": "Some activities are not allowed at all: slaughtered meat processing or serving, liquor outlets, tobacco and other intoxicants, polythene bags below 75 microns, and crop cultivation and plantations. Dairy, poultry, fish farming and beekeeping are allowed under the 2023 guidelines, and hotels and dhabas may serve non-vegetarian food."
+     }
+    ]
+   },
+   {
+    "id": "interest-rate",
+    "heading": "PMEGP loan interest rate and repayment",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "There is no special PMEGP interest rate. The guidelines say the normal rate of interest applies, and each bank sets it under its own credit policy within RBI rules. PMEGP gives a one-time capital subsidy, not an interest subsidy."
+     },
+     {
+      "type": "ul",
+      "items": [
+       "Repayment is over 3 to 7 years, after a moratorium the bank decides",
+       "Your subsidy is kept as a fixed deposit (TDR) in your name for 3 years from the first loan instalment. No interest is paid on that deposit, and the bank charges no interest on the matching part of the loan",
+       "After 3 years and a physical check of the unit, the implementing agency issues an adjustment letter and the bank credits the subsidy to your loan",
+       "There is no registration fee. EDP training may have a charge, and KVIC also offers a free 2-day online module",
+       "RBI asks banks to give PMEGP loans of up to ₹20 lakh without collateral. The application form also lets you opt for a CGTMSE guarantee"
+      ]
+     },
+     {
+      "type": "note",
+      "text": "If the loan goes bad within the 3-year lock-in, the subsidy goes back to KVIC. If you spend less than the sanctioned amount, the extra subsidy must be refunded. Do not inflate the project cost to get a bigger subsidy."
+     }
+    ]
+   },
+   {
+    "id": "documents",
+    "heading": "Documents required for a PMEGP loan",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The PMEGP guidelines list these uploads. Each file on the portal must be under 1 MB."
+     },
+     {
+      "type": "ul",
+      "items": [
+       "Project report (DPR). The portal has over 1,000 sample project reports you can adapt",
+       "Caste certificate, if you apply as SC, ST or OBC",
+       "Special category certificate, where it applies (for example, ex-serviceman or disability certificate)",
+       "Rural area certificate, if your unit is in a rural area",
+       "Education, EDP or skill training certificate",
+       "Any other document that applies to your project"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "When you register you also give your photo, Aadhaar (verified with UIDAI), PAN, mobile number, bank details and education. After the loan is sanctioned, you deposit your own contribution and your EDP certificate with the bank within 30 working days."
+     }
+    ]
+   },
+   {
+    "id": "apply",
+    "heading": "How to apply for a PMEGP loan online",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Since June 2026, applications go through the PMEGP 2.0 portal at pmegp.msme.gov.in, which is linked to the JanSamarth portal for bank processing. Many older guides still point to the KVIC portal (kviconline.gov.in), which did not load when we checked."
+     },
+     {
+      "type": "ol",
+      "items": [
+       "Open pmegp.msme.gov.in and click Login, then New Application",
+       "Fill in Aadhaar, PAN, the implementing agency (KVIC, KVIB or DIC), state and district, category, education, unit address, project details, EDP status, capital and working capital, number of employees, and a first and second choice of bank. Submit",
+       "You get a user ID and password on screen and by SMS. Log in as a registered applicant",
+       "Fill in the score card, upload your documents and make the final submission. You get an application ID to track the status",
+       "The agency's officer contacts you within 5 working days and forwards the application to your bank within 3 weeks if it meets the minimum score (50 out of 100 up to ₹10 lakh, 60 out of 100 above that)",
+       "The bank appraises the project and decides within 30 days. After sanction, complete EDP training and deposit your own contribution",
+       "The bank releases the first instalment and claims the subsidy, which is placed in a 3-year deposit in your name. The unit is physically verified (sometimes by India Post staff) before the subsidy is adjusted"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "You can also download the offline form, available in English, Hindi and regional languages, and submit it at the nearest KVIC, KVIB or DIC office."
+     },
+     {
+      "type": "p",
+      "text": "EDP training: none is needed for projects up to ₹2 lakh, at least 5 days for projects up to ₹5 lakh, and at least 10 days above that. If you already did 10 days of entrepreneurship or vocational training, you are exempt."
+     },
+     {
+      "type": "note",
+      "text": "The district task force interview that many blogs describe was stopped in April 2020. Applications now go from the agency to the bank on the basis of the score card."
+     }
+    ]
+   },
+   {
+    "id": "second-loan",
+    "heading": "PMEGP second loan for upgrading your unit",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "A unit set up under PMEGP, REGP or MUDRA can apply for a second loan to expand, if its first-loan subsidy was adjusted after the 3-year lock-in, the first loan was repaid on time and the unit has been making a profit. You put in 10% and get a 15% subsidy (20% in the North East and hill states)."
+     },
+     {
+      "type": "table",
+      "head": [
+       "Sector",
+       "Maximum project cost for subsidy",
+       "Maximum subsidy"
+      ],
+      "rows": [
+       [
+        "Manufacturing",
+        "₹1 crore",
+        "₹15 lakh (₹20 lakh in NE and hill states)"
+       ],
+       [
+        "Business or service",
+        "₹25 lakh",
+        "₹3.75 lakh (₹5 lakh in NE and hill states)"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "status",
+    "heading": "Is PMEGP still running in 2026?",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Yes. Its last formal approval covered 2021-22 to 2025-26, and we found no published approval for the next five-year cycle. But the scheme is operating in 2026-27: the budget gives it ₹4,500 crore, PIB reported a ₹1,000 crore subsidy release on 28 October 2026, and the new portal was launched in June 2026."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "How much subsidy is given under PMEGP?",
+    "a": "15% of project cost for general category in urban areas and 25% in rural areas. Special category applicants (SC, ST, OBC, minorities, women, ex-servicemen and others) get 25% urban and 35% rural."
+   },
+   {
+    "q": "What is the maximum PMEGP loan amount?",
+    "a": "The subsidy is given on projects up to ₹50 lakh in manufacturing and ₹20 lakh in business or service. The bank lends 90% or 95% of the project cost and can lend more, but no subsidy is paid above those limits."
+   },
+   {
+    "q": "What is the interest rate on a PMEGP loan?",
+    "a": "Each bank charges its normal rate under its credit policy. There is no special PMEGP rate and no interest subsidy, only the one-time margin money subsidy."
+   },
+   {
+    "q": "Is there an age limit for PMEGP?",
+    "a": "You must be above 18. The current guidelines set no upper age limit. Some older pages mention 35 or 40, but that is not in the 2023 guidelines."
+   },
+   {
+    "q": "Can I get PMEGP for an existing business?",
+    "a": "No, the first PMEGP loan is only for a new project. An existing PMEGP, REGP or MUDRA unit can apply for a second loan to upgrade, once its first subsidy is adjusted and it is profitable."
+   },
+   {
+    "q": "Do I need collateral for a PMEGP loan?",
+    "a": "RBI asks banks to give PMEGP loans of up to ₹20 lakh without collateral. You can also opt for a CGTMSE guarantee in the application form."
+   },
+   {
+    "q": "When do I receive the PMEGP subsidy?",
+    "a": "The subsidy is released to your bank once the first loan instalment is paid, but it is kept as a deposit in your name for 3 years. After a physical check of the unit, the bank credits it to your loan account."
+   },
+   {
+    "q": "Where do I apply for PMEGP online?",
+    "a": "On the PMEGP 2.0 portal, pmegp.msme.gov.in, launched in June 2026. You can also submit an offline form at the nearest KVIC, KVIB or DIC office."
+   },
+   {
+    "q": "Is EDP training compulsory for PMEGP?",
+    "a": "Not for projects up to ₹2 lakh. Projects up to ₹5 lakh need at least 5 days and larger projects at least 10 days, unless you have already done equivalent training."
+   },
+   {
+    "q": "Should I pay a consultant to get PMEGP approved?",
+    "a": "The PMEGP portal says no consultant, middleman or private agency is authorised to guarantee approvals and warns against paying them. There is no registration fee."
+   }
+  ],
+  "sources": [
+   {
+    "label": "PMEGP 2.0 portal: eligibility, FAQs, user manual and 2023 guidelines",
+    "url": "https://pmegp.msme.gov.in/"
+   },
+   {
+    "label": "myScheme: PMEGP",
+    "url": "https://www.myscheme.gov.in/schemes/pmegp"
+   },
+   {
+    "label": "RBI Master Direction on lending to MSMEs (collateral-free PMEGP loans)",
+    "url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=11060"
+   },
+   {
+    "label": "PIB, 28 October 2026: PMEGP subsidy release",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2329819"
+   },
+   {
+    "label": "PIB, 25 June 2026: PMEGP 2.0 portal and JanSamarth integration",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2277980"
+   },
+   {
+    "label": "Union Budget 2026-27, Ministry of MSME demand for grants (PDF)",
+    "url": "https://www.indiabudget.gov.in/doc/eb/sbe68.pdf"
+   }
+  ],
+  "checkedOn": "2026-12-09"
+ },
+ {
+  "slug": "startup-india-seed-fund-scheme",
+  "title": "Startup India Seed Fund Scheme: 2026 Status, Eligibility, Amount",
+  "description": "SISFS closed to new startups on 31 May 2026. What it paid (₹20 lakh grant, ₹50 lakh debt), who was eligible, how it worked through incubators, and what to try now.",
+  "h1": "Startup India Seed Fund Scheme (SISFS): status, eligibility and amount",
+  "intro": "The Startup India Seed Fund Scheme (SISFS) gave early-stage startups up to ₹20 lakh as a grant and up to ₹50 lakh as debt, through incubators chosen by DPIIT. It closed to new startup applications on 31 May 2026. Here is what that means, who it was for, how it worked, and where to look instead, checked against the Seed Fund portal, DPIIT's guidelines and PIB.",
+  "sections": [
+   {
+    "id": "status",
+    "heading": "Is the Startup India Seed Fund Scheme open in 2026?",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "No. The Seed Fund portal's final notice gave 31 May 2026 as the last date for startups to apply, after an extension, and incubators had until 30 June 2026 to finish selecting startups. New applications can no longer be submitted. Applications made before the deadline are still processed by the incubator concerned."
+     },
+     {
+      "type": "p",
+      "text": "According to PIB in April 2026, the whole ₹945 crore corpus has been committed, and the scheme was extended only so that approved money can still be paid out. By November 2026, ₹775.67 crore had been approved for 4,194 startups through 244 incubators."
+     },
+     {
+      "type": "note",
+      "text": "The portal still shows an 'Apply Now' button and 'year-round call for applications' text. That wording is out of date. We found no new Seed Fund corpus or 'SISFS 2.0' on any official page. If it reopens, it will be announced on seedfund.startupindia.gov.in."
+     }
+    ]
+   },
+   {
+    "id": "amount",
+    "heading": "How much funding SISFS gave",
+    "blocks": [
+     {
+      "type": "table",
+      "head": [
+       "Purpose",
+       "Form",
+       "Maximum per startup"
+      ],
+      "rows": [
+       [
+        "Proof of concept, prototype, product trials",
+        "Grant, paid in instalments against milestones",
+        "₹20 lakh"
+       ],
+       [
+        "Market entry, commercialisation, scaling up",
+        "Convertible debentures, debt or debt-linked instruments",
+        "₹50 lakh"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Debt and convertible debentures carried interest no higher than the prevailing repo rate, for up to 5 years, with up to 12 months' moratorium. They were unsecured, with no guarantee from promoters or third parties. A startup could get each type of support only once, and the money could not be used to build facilities."
+     },
+     {
+      "type": "p",
+      "text": "The exact amount and milestones were agreed with the incubator's selection committee, whose decision was final. There was no application fee, and incubators were not allowed to charge any fee in cash or kind."
+     }
+    ]
+   },
+   {
+    "id": "eligibility",
+    "heading": "SISFS eligibility: who it was for",
+    "blocks": [
+     {
+      "type": "ul",
+      "items": [
+       "A DPIIT-recognised startup, incorporated not more than 2 years before applying (the portal enforced this)",
+       "A business idea for a product or service with market fit, a path to commercialisation and scope to scale",
+       "Technology used in the core product, service, business model, distribution or method",
+       "Not more than ₹10 lakh of monetary support received under any other central or state scheme (prize money, subsidised workspace, founder allowances and lab access did not count)",
+       "Indian promoters holding at least 51% when applying",
+       "Open to all sectors, with no minimum education for founders and no exemptions from any rule"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Because DPIIT recognition was required, a sole proprietorship or public limited company could not apply. Recognition is open to private limited companies, LLPs and registered partnership firms up to 10 years old with turnover under ₹100 crore in every year."
+     }
+    ]
+   },
+   {
+    "id": "apply",
+    "heading": "How the Seed Fund application worked",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Startups did not apply to DPIIT. DPIIT funded incubators, and each incubator selected and funded startups. The steps below are how it worked until 31 May 2026."
+     },
+     {
+      "type": "ol",
+      "items": [
+       "Get DPIIT startup recognition on startupindia.gov.in, then log in to the Seed Fund portal with the same credentials",
+       "Fill in the online form: entity details, DPIIT recognition number, funding asked for and a deployment plan, answers on the problem, solution, customers, market size and revenue model, a pitch deck and promoters' Aadhaar",
+       "Choose up to 3 incubators in order of preference. The order could not be changed later",
+       "The incubator's selection committee evaluated the application, sometimes with a presentation, and decided within 45 days",
+       "Selected startups signed a legal agreement with the incubator. The first grant instalment was due within 60 days of the application",
+       "Later instalments were released against progress updates and utilisation certificates, with a final report at the end"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "alternatives",
+    "heading": "Seed funding options now that SISFS is closed",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Look at state startup policies first. Several states run their own seed or idea grants and monthly allowances for early founders, and the similar schemes listed below include the ones we have checked."
+     },
+     {
+      "type": "p",
+      "text": "Incubator-led programmes such as NIDHI PRAYAS (for hardware and deep tech prototypes) and NIDHI EIR are still worth checking for technical founders. For debt, the Credit Guarantee Scheme for Startups lets banks lend to DPIIT-recognised startups without collateral."
+     },
+     {
+      "type": "p",
+      "text": "The government's newer money, Startup India Fund of Funds 2.0 (₹10,000 crore, notified April 2026), is not a seed grant. It invests through SEBI-registered venture capital funds, so you reach it by raising from those funds, not by applying to the government."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Can I still apply for the Startup India Seed Fund Scheme?",
+    "a": "No. The last date for startups was 31 May 2026. The portal no longer accepts new applications, though applications made before the deadline are still being processed and approved money is still being paid out."
+   },
+   {
+    "q": "How much money did the Seed Fund Scheme give?",
+    "a": "Up to ₹20 lakh as a grant for proof of concept, prototypes or trials, and up to ₹50 lakh as convertible debentures or debt for market entry and scaling. The incubator's committee decided the exact amount and milestones."
+   },
+   {
+    "q": "Did I have to repay the SISFS grant?",
+    "a": "No, the grant part was not repayable if you met the milestones and reporting rules. The debt or convertible part was repayable, at no more than the repo rate, over up to 5 years."
+   },
+   {
+    "q": "Who could apply for SISFS?",
+    "a": "DPIIT-recognised startups incorporated not more than 2 years earlier, using technology, with at least 51% Indian promoter shareholding and not more than ₹10 lakh of other government funding."
+   },
+   {
+    "q": "Did startups apply to DPIIT or to incubators?",
+    "a": "To incubators. Startups applied on the Seed Fund portal and picked up to three participating incubators, whose committees chose whom to fund."
+   },
+   {
+    "q": "Was there an application fee?",
+    "a": "No. The guidelines barred incubators from charging any fee in cash or kind, and the portal had no application fee. Anyone who asked for money to get you Seed Fund support was not part of the scheme."
+   },
+   {
+    "q": "Will the Seed Fund Scheme reopen?",
+    "a": "Nothing official says so. PIB reported in April 2026 that the full ₹945 crore was committed and the scheme was extended only to finish payouts. Watch seedfund.startupindia.gov.in for any announcement."
+   },
+   {
+    "q": "Is Fund of Funds 2.0 the new Seed Fund?",
+    "a": "No. Fund of Funds 2.0 is a ₹10,000 crore equity programme that invests through SEBI-registered venture funds. You cannot apply to it directly as a startup."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Startup India Seed Fund portal (final notice and FAQs)",
+    "url": "https://seedfund.startupindia.gov.in/"
+   },
+   {
+    "label": "DPIIT: Guidelines for Startup India Seed Fund Scheme (PDF)",
+    "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Guidelines%20for%20Startup%20India%20Seed%20Fund%20Scheme.pdf"
+   },
+   {
+    "label": "Startup India: Playbook of Government Schemes for Startups, June 2026 (PDF)",
+    "url": "https://www.startupindia.gov.in/content/dam/startupindia/homebanners/Startup-Schemes-Playbook-June-2026.pdf"
+   },
+   {
+    "label": "PIB, 17 April 2026: Seed Fund corpus committed and scheme extended for disbursement",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2253019"
+   },
+   {
+    "label": "PIB, 9 November 2026: National Entrepreneurship Day figures",
+    "url": "https://www.pib.gov.in/PressNoteDetails.aspx?id=160746&NoteId=160746&ModuleId=3&reg=5&lang=1"
+   }
+  ],
+  "checkedOn": "2026-12-09"
+ },
+ {
+  "slug": "stand-up-india",
+  "title": "Stand-Up India Loan: Eligibility, Documents and How to Apply",
+  "description": "Stand-Up India gives women and SC/ST entrepreneurs bank loans of ₹10 lakh to ₹1 crore for a new business, extended to 2031. Eligibility, terms and documents.",
+  "h1": "Stand-Up India loan: eligibility, terms and how to apply",
+  "intro": "Stand-Up India is a bank loan scheme for women and SC or ST entrepreneurs starting their first business, with loans above ₹10 lakh and up to ₹1 crore from any scheduled commercial bank. In November 2026 the Union Cabinet approved its continuation until 31 March 2031. Here is who qualifies, the loan terms, the documents and how to apply on the Stand-Up Mitra portal, checked against Stand-Up Mitra, the Finance Ministry and PIB.",
+  "sections": [
+   {
+    "id": "status",
+    "heading": "Is Stand-Up India still open in 2026?",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Yes. PIB reported on 11 November 2026 that the Union Cabinet approved continuing Stand-Up India for five more years, up to 31 March 2031. The aim is to fund another 2.5 lakh entrepreneurs, backed by a ₹4,111 crore credit guarantee corpus. Since 2016 the scheme has funded more than 2.75 lakh women, SC and ST entrepreneurs."
+     },
+     {
+      "type": "note",
+      "text": "The Finance Ministry's scheme page, last updated in February 2026, still shows the old end date of 31 March 2025, and updated guidelines were not yet on Stand-Up Mitra when we checked. Some terms may change when they are published, so confirm with your bank."
+     }
+    ]
+   },
+   {
+    "id": "eligibility",
+    "heading": "Stand-Up India eligibility",
+    "blocks": [
+     {
+      "type": "ul",
+      "items": [
+       "SC, ST or woman entrepreneur above 18 years",
+       "A greenfield project: your first venture in that sector. Taking over or expanding an existing business is not allowed",
+       "For a company, firm or other non-individual business, at least 51% of the shares and the controlling stake must be held by SC, ST or women entrepreneurs",
+       "You must not be in default to any bank or financial institution",
+       "Manufacturing, services, trading and agri-allied activities such as dairy, poultry, fisheries and food processing qualify. Crop loans, land improvement, canals, irrigation and wells do not"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Need less than ₹10 lakh? Stand-Up India starts above ₹10 lakh. For smaller amounts, the scheme's own FAQ points to regular bank schemes and MUDRA loans."
+     },
+     {
+      "type": "p",
+      "text": "Stand-Up India is not the same as Startup India. Stand-Up India is a bank loan for SC, ST and women entrepreneurs; Startup India supports innovative, technology-led startups."
+     }
+    ]
+   },
+   {
+    "id": "loan-terms",
+    "heading": "Stand-Up India loan amount, interest rate and repayment",
+    "blocks": [
+     {
+      "type": "table",
+      "head": [
+       "Term",
+       "What the official pages say"
+      ],
+      "rows": [
+       [
+        "Loan amount",
+        "Above ₹10 lakh and up to ₹1 crore"
+       ],
+       [
+        "Share of project cost",
+        "Up to 85%, as a composite loan (term loan plus working capital) or, under the 2026 approval, a term loan alone"
+       ],
+       [
+        "Your contribution",
+        "Margin money of 15%, which can come partly from other central or state schemes. You must put in at least 10% of the project cost yourself"
+       ],
+       [
+        "Interest rate",
+        "The bank's lowest rate for your rating category, capped at the bank's MCLR + 3% + tenor premium"
+       ],
+       [
+        "Repayment",
+        "Up to 7 years, including a moratorium of up to 18 months"
+       ],
+       [
+        "Security",
+        "Primary security, plus either collateral or a credit guarantee under the Stand-Up India guarantee scheme, as the bank decides"
+       ],
+       [
+        "Processing fee",
+        "Set by the bank"
+       ]
+      ]
+     },
+     {
+      "type": "p",
+      "text": "Working capital up to ₹10 lakh can be given as an overdraft with a RuPay debit card; above that, as a cash-credit limit. Any subsidy you receive that was not planned for in the appraisal is credited to the loan account."
+     },
+     {
+      "type": "p",
+      "text": "Under the November 2026 approval, the credit guarantee covers 85% of the loan with a standard guarantee fee of 0.50%. The release does not say whether the bank or the borrower bears the fee."
+     },
+     {
+      "type": "note",
+      "text": "Older Stand-Up India brochures say the loan covers 75% of the project cost with 25% margin money. The current scheme pages say 85% and 15%."
+     }
+    ]
+   },
+   {
+    "id": "documents",
+    "heading": "Documents required for a Stand-Up India loan",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "From Stand-Up Mitra's official checklist, which says the list is indicative and banks may add to it:"
+     },
+     {
+      "type": "ul",
+      "items": [
+       "Identity proof (Voter ID, passport, driving licence or PAN) of the proprietor, each partner or each director",
+       "Residence proof: a recent telephone or electricity bill, property tax receipt, passport or Voter ID",
+       "Proof of business address",
+       "Caste certificate, where you apply as SC or ST",
+       "Memorandum and Articles of Association for a company, or partnership deed for a firm, and a certificate of incorporation showing the majority stake held by an SC, ST or woman entrepreneur",
+       "Statement of assets and liabilities of promoters and guarantors, with their latest income tax returns",
+       "Rent agreement if the premises are rented, and pollution control clearance if it applies",
+       "MSME (Udyam) registration, if applicable",
+       "Projected balance sheets: 2 years for working capital, or the loan period for a term loan",
+       "Lease or title deeds of any property offered as security"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "For loans above ₹25 lakh, banks also ask for a profile of the business and promoters, balance sheets of any group companies for 3 years, a detailed project report, and details of the manufacturing process, suppliers, buyers and competitors. Banks may not insist on a techno-economic viability report for composite loans up to ₹25 lakh."
+     }
+    ]
+   },
+   {
+    "id": "apply",
+    "heading": "How to apply for a Stand-Up India loan",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "You can apply at a bank branch, online on the Stand-Up Mitra portal (run by SIDBI), through JanSamarth, or with help from your district's Lead District Manager. Registration on Stand-Up Mitra is free."
+     },
+     {
+      "type": "ol",
+      "items": [
+       "Register on standupmitra.in as a new user with your name, email and mobile number. Your login details arrive by email and SMS",
+       "Answer the eligibility questions about your location, category, business, premises, own investment and experience. The portal marks you as a 'ready' or 'trainee' borrower",
+       "If you are a trainee borrower, choose handholding support such as skills training, mentoring, project report help or margin money support. Agencies may charge their own reasonable fees",
+       "If you are a ready borrower, fill in the 6-step online application, upload self-attested documents and choose up to three preferred banks or branches",
+       "Submit. You get an application number, and the application cannot be edited after that. Banks pick it up, process it and mark it sanctioned or rejected on the portal",
+       "Track the application until the first disbursement. If you need to change it, you can withdraw and reapply before disbursement"
+      ]
+     },
+     {
+      "type": "p",
+      "text": "No official sanction timeline is published. Stand-Up Mitra suggests checking your free credit report before applying, and if a bank rejects you, ask for the reasons and fix them before reapplying."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is Stand-Up India still available?",
+    "a": "Yes. The Union Cabinet approved its continuation until 31 March 2031 in November 2026. Some official pages still show the old 2025 end date, so confirm current terms with your bank."
+   },
+   {
+    "q": "Who is eligible for a Stand-Up India loan?",
+    "a": "SC, ST and women entrepreneurs above 18 setting up their first business in that sector. For a company or firm, at least 51% of the shares and control must be with SC, ST or women entrepreneurs."
+   },
+   {
+    "q": "How much loan can I get under Stand-Up India?",
+    "a": "Above ₹10 lakh and up to ₹1 crore, covering up to 85% of the project cost. You put in at least 10% of the cost yourself."
+   },
+   {
+    "q": "What is the Stand-Up India interest rate?",
+    "a": "The bank's lowest rate for your rating category, capped at its MCLR plus 3% plus a tenor premium. There is no single fixed rate; it varies by bank."
+   },
+   {
+    "q": "Do I need collateral for a Stand-Up India loan?",
+    "a": "Not necessarily. Besides primary security, the bank may take collateral or cover the loan under the Stand-Up India credit guarantee scheme instead. The bank decides."
+   },
+   {
+    "q": "Can I use Stand-Up India to expand my existing business?",
+    "a": "No. The scheme is only for greenfield projects, meaning your first venture in that sector. Takeovers and expansions are not allowed."
+   },
+   {
+    "q": "What is the repayment period?",
+    "a": "Up to 7 years, including a moratorium of up to 18 months, depending on the activity and the life of the assets."
+   },
+   {
+    "q": "Where do I apply for Stand-Up India online?",
+    "a": "On the Stand-Up Mitra portal (standupmitra.in) or JanSamarth (jansamarth.in). You can also apply directly at any scheduled commercial bank branch."
+   },
+   {
+    "q": "Is Stand-Up India the same as Startup India?",
+    "a": "No. Stand-Up India is a bank loan scheme for SC, ST and women entrepreneurs. Startup India supports innovative, technology-led startups through recognition and other schemes."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Stand-Up Mitra: scheme features, FAQs and guidelines",
+    "url": "https://www.standupmitra.in/Login/IndexNewSchemeFeatures"
+   },
+   {
+    "label": "Stand-Up Mitra: document checklist (PDF)",
+    "url": "https://www.standupmitra.in/Default/DownloadFile/StandUpIndia-CheckList.pdf"
+   },
+   {
+    "label": "Stand-Up Mitra: user manual (PDF)",
+    "url": "https://www.standupmitra.in/Default/DownloadFile/User_Manual_En_v1.pdf"
+   },
+   {
+    "label": "Department of Financial Services: Stand-Up India",
+    "url": "https://financialservices.gov.in/stand-india-scheme-supi"
+   },
+   {
+    "label": "PIB, 11 November 2026: Cabinet approves continuation to 2031",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978"
+   }
+  ],
+  "checkedOn": "2026-12-09"
+ }
+]

@@ -75,6 +75,8 @@ Free SEO pages, one per idea, in `lib/ideas/data.json` (static, built at deploy)
 
 ### Grants directory (`/grants`)
 Hand-researched list of grants, schemes, loans and credits in `lib/grants/data.json`. Every entry was read on an official page on its `checkedOn` date; don't add an entry from a blog or aggregator. Nothing refreshes this automatically, so it needs re-checking by hand. Closed schemes keep their page and appear in a "Closed" block on `/grants`, because people still search for them. Status badges compare `deadline` to today, so pages revalidate daily.
+- **Scheme guides** (`lib/grants/guides.json`, types in `lib/grants/guides.ts`): long-form sections and FAQs for the schemes people search for most (Mudra, PMEGP, CGTMSE, Stand-Up India, Seed Fund). A guide adds to the existing `/grants/[slug]` page: it sets the `<title>`/H1 in search wording, adds a table of contents, sections and FAQPage schema, and its `eligibility`/`apply` sections replace the short default lists. Same rule as `data.json`: official pages only, listed in the guide's `sources`, with its own `checkedOn`. Re-check guides when the scheme changes.
+- The loans hub (`/grants/type/loan`) also lists credit guarantees and PMEGP (`BANK_LINKED_SUBSIDIES`), because that is what people searching "MSME loan" want.
 
 ### Environment variables
 - `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL

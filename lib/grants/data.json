@@ -465,12 +465,12 @@
    "The lender then applies for the guarantee and pays the fee"
   ],
   "status": "open-rolling",
-  "statusNote": "The CGTMSE site shows activity to 31 March 2026, with 322 registered lenders and notices on the ₹10 crore limit. The guarantee scheme document is updated to 1 April 2025. No end date or window is published.",
+  "statusNote": "The scheme document on cgtmse.in is updated to 1 April 2026, and the ₹10 crore ceiling has applied to guarantees approved since 1 April 2025. No end date or window is published.",
   "deadline": null,
   "watchOut": "You cannot apply yourself, because the lender has to agree first. Guarantee fees start at 0.37% a year and rise with loan size, and lenders often pass them on. CGTMSE warns about lookalike sites and agents.",
   "officialUrl": "https://www.cgtmse.in/",
   "applyUrl": null,
-  "checkedOn": "2026-11-04"
+  "checkedOn": "2026-12-09"
  },
  {
   "slug": "credit-guarantee-scheme-for-startups",
@@ -2261,17 +2261,18 @@
    "Own contribution of 10%, or 5% for special categories"
   ],
   "howToApply": [
-   "Apply online on the KVIC PMEGP portal",
-   "Your application goes to a bank for loan sanction",
-   "Subsidy is released once the bank has sanctioned the project"
+   "Apply online on the PMEGP 2.0 portal (pmegp.msme.gov.in), or submit the offline form at the nearest KVIC, KVIB or DIC office",
+   "The implementing agency checks your application and forwards it to your chosen bank",
+   "The bank decides on the loan, then you complete EDP training and deposit your own contribution",
+   "The subsidy is held for 3 years and adjusted against the loan after the unit is physically verified"
   ],
-  "status": "unclear",
-  "statusNote": "The approval on record covers 2021-22 to 2025-26. A PIB release dated 28 October 2026 shows subsidy still being released in FY 2026-27, but no notice approving a new term was found. The KVIC portal could not be opened in our check.",
+  "status": "open-rolling",
+  "statusNote": "The last formal approval covered 2021-22 to 2025-26, and no approval for the next cycle has been published. The scheme is still running in 2026-27: the budget allocates ₹4,500 crore, PIB reported subsidy being released on 28 October 2026, and applications go through the PMEGP 2.0 portal launched in June 2026.",
   "deadline": null,
-  "watchOut": "You still take a bank loan and repay it, and only part is subsidised. It suits small local units more than software products. Confirm with KVIC that new applications are being processed, since the formal term has ended.",
+  "watchOut": "You still take a bank loan and repay it, and only part is subsidised. The subsidy sits in a deposit for 3 years and is adjusted only after the unit passes physical verification, so it does not reduce your EMIs at the start. It suits small local units more than software products.",
   "officialUrl": "https://www.myscheme.gov.in/schemes/pmegp",
-  "applyUrl": null,
-  "checkedOn": "2026-11-04"
+  "applyUrl": "https://pmegp.msme.gov.in/",
+  "checkedOn": "2026-12-09"
  },
  {
   "slug": "prism-dsir",
@@ -2533,8 +2534,8 @@
   "level": "central",
   "state": null,
   "kind": "loan",
-  "summary": "A bank loan scheme for women and SC or ST entrepreneurs setting up a new enterprise in manufacturing, services, trading or agri-allied work. It offered a composite loan repayable over up to seven years. The Finance Ministry says the scheme ran until 31 March 2025, and a replacement has been announced.",
-  "amount": "Composite loan of ₹10 lakh to ₹1 crore",
+  "summary": "A bank loan of above ₹10 lakh up to ₹1 crore for women and SC or ST entrepreneurs setting up a new enterprise in manufacturing, services, trading or agri-allied work. It covers up to 85% of the project cost and is repayable over up to seven years. The Cabinet approved its continuation until 31 March 2031 in November 2026.",
+  "amount": "Loan above ₹10 lakh and up to ₹1 crore, up to 85% of project cost",
   "amountMaxInr": 10000000,
   "repayable": true,
   "stages": [
@@ -2550,21 +2551,22 @@
   "goodForSoftware": false,
   "eligibility": [
    "SC, ST or woman entrepreneur above 18",
-   "Greenfield enterprise only",
-   "For a company or firm, at least 51% held by an SC, ST or woman entrepreneur",
-   "At least 10% of project cost from your own funds"
+   "Greenfield enterprise only: your first venture in that sector, not a takeover or expansion",
+   "For a company or firm, at least 51% of shares and control held by SC, ST or women entrepreneurs",
+   "Not in default to any bank, and at least 10% of project cost from your own funds"
   ],
   "howToApply": [
-   "Treat the scheme as ended and ask your bank what it can currently offer",
-   "Watch the Department of Financial Services for the announced replacement"
+   "Apply online on the Stand-Up Mitra portal (standupmitra.in), through JanSamarth, or directly at a bank branch",
+   "Pick up to three preferred banks; a bank picks up the application and processes the loan",
+   "You can also go through your district's Lead District Manager for help"
   ],
-  "status": "closed",
-  "statusNote": "The Department of Financial Services says the scheme runs up to 31.03.2025 and a new scheme is being prepared. The Stand-Up Mitra portal still shows an Apply Here button. No launch notice for the replacement was found.",
-  "deadline": "2025-03-31",
-  "watchOut": "The portal still looks open, and many sites still advertise it, but the ministry states the term ended. The announced loans up to ₹2 crore are not confirmed as launched, so ask your bank before planning on them.",
-  "officialUrl": "https://financialservices.gov.in/stand-india-scheme-supi",
-  "applyUrl": null,
-  "checkedOn": "2026-11-04"
+  "status": "open-rolling",
+  "statusNote": "PIB reported on 11 November 2026 that the Union Cabinet approved the scheme's continuation for five years, up to 31 March 2031, with a ₹4,111 crore credit guarantee corpus. The Finance Ministry's scheme page, last updated in February 2026, still shows the earlier end date of 31 March 2025, and updated guidelines were not yet on Stand-Up Mitra when we checked.",
+  "deadline": null,
+  "watchOut": "It is only for a first venture, so you cannot use it to expand an existing business. Banks may still ask for collateral or use the guarantee scheme instead, and updated 2026 guidelines may change some terms, so confirm details with the bank.",
+  "officialUrl": "https://www.standupmitra.in/",
+  "applyUrl": "https://www.standupmitra.in/Login/Register",
+  "checkedOn": "2026-12-09"
  },
  {
   "slug": "startup-india-seed-fund-scheme",

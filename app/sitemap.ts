@@ -5,6 +5,7 @@ import { getSitemapEvents, getUpcomingEvents } from '@/lib/events/data'
 import { indexableHubPaths } from '@/lib/events/hubs'
 import { IDEAS, PUBLISHED_ON, indexableIdeaHubPaths } from '@/lib/ideas'
 import { GRANTS, indexableGrantHubPaths } from '@/lib/grants'
+import { guideBySlug } from '@/lib/grants/guides'
 
 const BASE_URL = 'https://www.founderswing.com'
 
@@ -51,7 +52,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const grantRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/grants`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     ...indexableGrantHubPaths().map(path => ({ url: `${BASE_URL}${path}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.8 })),
-    ...GRANTS.map(g => ({ url: `${BASE_URL}/grants/${g.slug}`, lastModified: new Date(g.checkedOn), changeFrequency: 'monthly' as const, priority: 0.6 })),
+    ...GRANTS.map(g => {
+      // Scheme guides are the pages people search for most, so they get a higher priority and the guide's date.
+      const guide = guideBySlug(g.slug)
+      const checked = guide && guide.checkedOn > g.checkedOn ? guide.checkedOn : g.checkedOn
+      return { url: `${BASE_URL}/grants/${g.slug}`, lastModified: new Date(checked), changeFrequency: 'monthly' as const, priority: guide ? 0.8 : 0.6 }
+    }),
   ]
 
   return [...staticRoutes, ...blogRoutes, ...dynamicRoutes, ...eventHubRoutes, ...eventRoutes, ...ideaRoutes, ...grantRoutes]
