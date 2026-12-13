@@ -3,9 +3,9 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import type React from 'react'
 import { Search, X } from 'lucide-react'
-import { Badge, Card, Chip, Empty, SectionTitle, daysBetween, daysQuiet, fmtDay, fmtWhen, KIND_LABEL, phoneDisplay, type Member } from './shared'
+import { Badge, Card, Chip, Empty, SectionTitle, daysBetween, daysQuiet, fmtDay, fmtWhen, healthOf, KIND_LABEL, phoneDisplay, TIER_LABEL, TIER_TONE, type Member } from './shared'
 
-export type MemberFilter = 'all' | 'c1' | 'c2' | 'quiet' | 'renewal' | 'never'
+export type MemberFilter = 'all' | 'risk' | 'watch' | 'c1' | 'c2' | 'quiet' | 'renewal' | 'never'
 
 export function Members({ members, today, filter, setFilter, onUnauthorized }: {
   members: Member[]; today: string; filter: MemberFilter; setFilter: (f: MemberFilter) => void; onUnauthorized: () => void
@@ -15,6 +15,8 @@ export function Members({ members, today, filter, setFilter, onUnauthorized }: {
 
   const tests: Record<MemberFilter, (m: Member) => boolean> = {
     all: () => true,
+    risk: m => healthOf(m, today).tier === 'at_risk',
+    watch: m => healthOf(m, today).tier === 'watch',
     c1: m => m.cohort === 1,
     c2: m => m.cohort === 2,
     quiet: m => { const d = daysQuiet(m, today); return d == null || d >= 14 },
@@ -35,6 +37,8 @@ export function Members({ members, today, filter, setFilter, onUnauthorized }: {
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <Chip active={filter === 'all'} onClick={() => setFilter('all')} count={counts.all}>All</Chip>
+        <Chip active={filter === 'risk'} onClick={() => setFilter('risk')} count={counts.risk}>At risk</Chip>
+        <Chip active={filter === 'watch'} onClick={() => setFilter('watch')} count={counts.watch}>Watch</Chip>
         <Chip active={filter === 'c1'} onClick={() => setFilter('c1')} count={counts.c1}>Cohort 1</Chip>
         <Chip active={filter === 'c2'} onClick={() => setFilter('c2')} count={counts.c2}>Cohort 2</Chip>
         <Chip active={filter === 'quiet'} onClick={() => setFilter('quiet')} count={counts.quiet}>Quiet 14d+</Chip>
@@ -51,6 +55,7 @@ export function Members({ members, today, filter, setFilter, onUnauthorized }: {
           <thead className="border-b border-neutral-200 text-left text-xs font-medium text-neutral-500">
             <tr>
               <th className="px-4 py-2.5">Name</th>
+              <th className="px-3 py-2.5">Health</th>
               <th className="px-3 py-2.5">Cohort</th>
               <th className="px-3 py-2.5">Plan</th>
               <th className="px-3 py-2.5">Expires</th>
@@ -69,6 +74,7 @@ export function Members({ members, today, filter, setFilter, onUnauthorized }: {
                     <div className="font-medium text-neutral-900">{m.name}</div>
                     <div className="text-xs text-neutral-400">{phoneDisplay(m.phone)}</div>
                   </td>
+                  <td className="px-3 py-2.5">{(() => { const h = healthOf(m, today); return <Badge tone={TIER_TONE[h.tier]}>{h.score} · {TIER_LABEL[h.tier]}</Badge> })()}</td>
                   <td className="px-3 py-2.5">{m.cohort ? <Badge tone={m.cohort === 1 ? 'violet' : 'blue'}>C{m.cohort}</Badge> : '—'}</td>
                   <td className="px-3 py-2.5 capitalize text-neutral-600">{m.plan ?? '—'}</td>
                   <td className="px-3 py-2.5">
@@ -85,7 +91,7 @@ export function Members({ members, today, filter, setFilter, onUnauthorized }: {
         {rows.length === 0 && <div className="p-6"><Empty>No members match.</Empty></div>}
       </Card>
 
-      {open && <MemberDrawer member={open} onClose={() => setOpen(null)} onUnauthorized={onUnauthorized} />}
+      {open && <MemberDrawer member={open} today={today} onClose={() => setOpen(null)} onUnauthorized={onUnauthorized} />}
     </div>
   )
 }
@@ -100,7 +106,8 @@ type Detail = {
   goals: { goal: string; status: string; set_on: string; result: string | null }[]
 }
 
-function MemberDrawer({ member, onClose, onUnauthorized }: { member: Member; onClose: () => void; onUnauthorized: () => void }) {
+function MemberDrawer({ member, today, onClose, onUnauthorized }: { member: Member; today: string; onClose: () => void; onUnauthorized: () => void }) {
+  const health = healthOf(member, today)
   const [d, setD] = useState<Detail | null>(null)
   const [err, setErr] = useState('')
   const [note, setNote] = useState('')
@@ -173,6 +180,24 @@ function MemberDrawer({ member, onClose, onUnauthorized }: { member: Member; onC
           <Stat label="Sessions" value={member.sessionsAttended} />
           <Stat label="Messages sent" value={member.outreach.sent} />
           <Stat label="Replied" value={member.outreach.replied} />
+        </div>
+
+        <div className="mb-6 rounded-lg border border-neutral-200 p-3">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-sm font-semibold text-neutral-900">Health</span>
+            <Badge tone={TIER_TONE[health.tier]}>{health.score}/100 · {TIER_LABEL[health.tier]}</Badge>
+          </div>
+          <ul className="space-y-1.5">
+            {health.parts.map(p => (
+              <li key={p.label} className="grid grid-cols-[72px_1fr_44px] items-center gap-2 text-xs">
+                <span className="text-neutral-500">{p.label}</span>
+                <div className="h-1.5 rounded-full bg-neutral-100"><div className="h-1.5 rounded-full bg-neutral-800" style={{ width: `${(p.points / p.max) * 100}%` }} /></div>
+                <span className="text-right tabular-nums text-neutral-600">{p.points}/{p.max}</span>
+                <span />
+                <span className="col-span-2 -mt-1 text-[11px] text-neutral-400">{p.why}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {err && <p className="text-sm text-red-600">{err}</p>}

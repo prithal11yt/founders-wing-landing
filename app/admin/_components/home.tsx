@@ -1,6 +1,6 @@
 'use client'
 
-import { Card, Empty, Kpi, SectionTitle, daysBetween, daysQuiet, fmtDay, fmtWhen, KIND_LABEL, pct, type Overview } from './shared'
+import { Card, Empty, Kpi, SectionTitle, daysBetween, fmtDay, fmtWhen, healthOf, KIND_LABEL, pct, type Overview } from './shared'
 import type { MemberFilter } from './members'
 
 export type Section = 'home' | 'members' | 'renewals' | 'leads' | 'outreach' | 'sessions'
@@ -9,7 +9,10 @@ export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: M
   const { members, today } = data
   const renewals = members.filter(m => m.expires && daysBetween(today, m.expires) >= 0 && daysBetween(today, m.expires) <= 30)
   const expired = members.filter(m => m.expires && daysBetween(today, m.expires) < 0)
-  const quiet = members.filter(m => { const q = daysQuiet(m, today); return q == null || q >= 14 })
+  const scored = members.map(m => ({ m, h: healthOf(m, today) }))
+  const tierCount = (t: 'healthy' | 'watch' | 'at_risk') => scored.filter(x => x.h.tier === t).length
+  const avgHealth = members.length ? Math.round(scored.reduce((s, x) => s + x.h.score, 0) / members.length) : 0
+  const lowest = [...scored].sort((a, b) => a.h.score - b.h.score).slice(0, 5)
   const lastSession = data.sessions[0]
   const recent = data.outreach.slice(0, 5)
 
@@ -25,10 +28,39 @@ export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: M
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Kpi label="Active members" value={members.length} onClick={() => go('members', 'all')} />
         <Kpi label="Renewals in 30 days" value={renewals.length} tone={renewals.length ? 'warn' : 'default'} hint={expired.length ? `${expired.length} already expired` : undefined} onClick={() => go('renewals')} />
-        <Kpi label="Quiet 14+ days" value={quiet.length} tone={quiet.length ? 'warn' : 'default'} hint="No message or session seen" onClick={() => go('members', 'quiet')} />
+        <Kpi label="At-risk members" value={tierCount('at_risk')} tone={tierCount('at_risk') ? 'warn' : 'default'} hint={`Avg health ${avgHealth}/100`} onClick={() => go('members', 'risk')} />
         <Kpi label="Last session" value={lastSession ? lastSession.attended : '—'} hint={lastSession ? `${fmtDay(lastSession.call_date)} · ${lastSession.speakersOnly ? 'spoke' : 'attended'}` : undefined} onClick={() => go('sessions')} />
         <Kpi label="New leads this week" value={data.leads.newThisWeek} hint={data.leads.hotUncalled ? `${data.leads.hotUncalled} hot, not called` : undefined} onClick={() => go('leads')} />
       </div>
+
+      <Card className="mt-6 p-5">
+        <div className="mb-3 flex items-center justify-between">
+          <div>
+            <h2 className="text-sm font-semibold text-neutral-900">Member health</h2>
+            <p className="text-xs text-neutral-500">Sessions, WhatsApp activity, replies and recent contact. WhatsApp activity fills in from the nightly sync.</p>
+          </div>
+          <button onClick={() => go('members', 'risk')} className="text-xs font-medium text-neutral-500 hover:text-neutral-900">See at-risk →</button>
+        </div>
+        <div className="mb-4 flex h-2.5 overflow-hidden rounded-full bg-neutral-100">
+          <div className="bg-emerald-500" style={{ width: `${pct(tierCount('healthy'), members.length).replace('—', '0')}` }} />
+          <div className="bg-amber-400" style={{ width: `${pct(tierCount('watch'), members.length).replace('—', '0')}` }} />
+          <div className="bg-red-400" style={{ width: `${pct(tierCount('at_risk'), members.length).replace('—', '0')}` }} />
+        </div>
+        <div className="mb-4 flex gap-5 text-xs text-neutral-600">
+          <button onClick={() => go('members', 'all')}><span className="mr-1 inline-block h-2 w-2 rounded-full bg-emerald-500" />Healthy {tierCount('healthy')}</button>
+          <button onClick={() => go('members', 'watch')}><span className="mr-1 inline-block h-2 w-2 rounded-full bg-amber-400" />Watch {tierCount('watch')}</button>
+          <button onClick={() => go('members', 'risk')}><span className="mr-1 inline-block h-2 w-2 rounded-full bg-red-400" />At risk {tierCount('at_risk')}</button>
+        </div>
+        <div className="text-xs font-medium text-neutral-500">Lowest scores</div>
+        <ul className="mt-1 divide-y divide-neutral-100">
+          {lowest.map(({ m, h }) => (
+            <li key={m.email} className="flex items-center justify-between py-1.5 text-sm">
+              <span className="text-neutral-800">{m.name}</span>
+              <span className="text-xs text-neutral-500">{h.score}/100 · {h.parts.filter(p => p.points === 0).map(p => `no ${p.label === 'WhatsApp' ? 'WhatsApp' : p.label.toLowerCase()}`).join(', ') || 'low across the board'}</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Card className="p-5">

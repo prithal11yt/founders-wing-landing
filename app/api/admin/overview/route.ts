@@ -13,7 +13,7 @@ type Crm = {
 type Call = { id: string; title: string; call_date: string; topic: string | null }
 type Attendance = { call_id: string; member_email: string; marked_by: string | null }
 type Outreach = { id: string; kind: string; title: string | null; message: string; audience: string | null; category: string | null; recipients_count: number; replies: number; reactions: number; sent_at: string; session_id: string | null }
-type Recipient = { outreach_id: string; member_email: string | null; status: string }
+type Recipient = { outreach_id: string; member_email: string | null; status: string; created_at: string }
 type Renewal = { email: string; cycle_expires: string; status: string; reminded_at: string | null; last_reply_at: string | null; note: string | null; updated_at: string }
 
 const norm = (e: string | null | undefined) => (e ?? "").trim().toLowerCase()
@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
       fetchAll<Call>((f, t) => sb.from("fw_calls").select("id,title,call_date,topic").order("call_date", { ascending: false }).range(f, t)),
       fetchAll<Attendance>((f, t) => sb.from("fw_attendance").select("call_id,member_email,marked_by").range(f, t)),
       fetchAll<Outreach>((f, t) => sb.from("fw_outreach").select("id,kind,title,message,audience,category,recipients_count,replies,reactions,sent_at,session_id").order("sent_at", { ascending: false }).range(f, t)),
-      fetchAll<Recipient>((f, t) => sb.from("fw_outreach_recipients").select("outreach_id,member_email,status").range(f, t)),
+      fetchAll<Recipient>((f, t) => sb.from("fw_outreach_recipients").select("outreach_id,member_email,status,created_at").range(f, t)),
       fetchAll<{ id: number; created_at: string; ai_tier: string | null; status: string | null; call_status: string | null; email: string | null }>((f, t) =>
         sb.from("waitlist_applications").select("id,created_at,ai_tier,status,call_status,email").range(f, t)),
       fetchAll<Renewal>((f, t) => sb.from("fw_renewals").select("email,cycle_expires,status,reminded_at,last_reply_at,note,updated_at").range(f, t)),
@@ -63,6 +63,7 @@ export async function GET(req: NextRequest) {
       attendedBy.set(e, [...(attendedBy.get(e) ?? []), d])
     }
     const reachedBy = new Map<string, { sent: number; read: number; replied: number }>()
+    const lastOutreachAt = new Map<string, string>()
     for (const r of recipients) {
       const e = norm(r.member_email)
       if (!e) continue
@@ -71,6 +72,7 @@ export async function GET(req: NextRequest) {
       if (r.status === "read" || r.status === "replied") s.read++
       if (r.status === "replied") s.replied++
       reachedBy.set(e, s)
+      if (!lastOutreachAt.has(e) || r.created_at > (lastOutreachAt.get(e) ?? "")) lastOutreachAt.set(e, r.created_at)
     }
 
     const members = crm
@@ -105,6 +107,8 @@ export async function GET(req: NextRequest) {
           whatsappMsgs30d: c.whatsapp_msgs_30d ?? 0,
           sessionsAttended: attended.length,
           lastAttended: attended[0] ?? null,
+          attended45: attended.filter(d => d >= addDays(today, -45)).length,
+          lastOutreachAt: lastOutreachAt.get(e) ?? null,
           outreach: reachedBy.get(e) ?? { sent: 0, read: 0, replied: 0 },
         }
       })
