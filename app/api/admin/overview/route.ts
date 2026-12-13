@@ -17,6 +17,8 @@ type Outreach = { id: string; kind: string; title: string | null; message: strin
 type Recipient = { outreach_id: string; member_email: string | null; status: string; created_at: string }
 type Win = { id: string; member_email: string | null; member_name: string; kind: string; title: string; detail: string | null; amount_inr: number | null; happened_on: string; source: string; source_ref: string | null; status: string; testimonial_ok: boolean; spotlighted_at: string | null; created_at: string }
 type Intro = { id: string; need_email: string; helper_email: string; topic: string; reason: string | null; status: string; chat_id: string | null; created_at: string; updated_at: string }
+type GroupDay = { day: string; chat_id: string; chat_name: string | null; messages: number; member_messages: number; founder_messages: number; sender_emails: string[]; other_senders: number }
+type Question = { id: string; chat_id: string; chat_name: string | null; message_id: string; sender_email: string | null; sender_name: string | null; question: string; asked_at: string; status: string; answered_at: string | null; answered_by: string | null }
 type Renewal = { email: string; cycle_expires: string; status: string; reminded_at: string | null; last_reply_at: string | null; note: string | null; updated_at: string }
 
 const norm = (e: string | null | undefined) => (e ?? "").trim().toLowerCase()
@@ -28,7 +30,7 @@ export async function GET(req: NextRequest) {
   try {
     const sb = db()
     const today = istDayKey()
-    const [memberships, crm, calls, attendance, outreach, recipients, leads, renewals, wins, intros] = await Promise.all([
+    const [memberships, crm, calls, attendance, outreach, recipients, leads, renewals, wins, intros, groupDaily, questions] = await Promise.all([
       fetchAll<Membership>((f, t) => sb.from("fw_memberships").select("email,full_name,whatsapp,plan,amount_paise,status,created_at").order("created_at").range(f, t)),
       fetchAll<Crm>((f, t) => sb.from("fw_crm_members").select("email,preferred_name,membership_status,project_name,building,stage,blocker,last_contacted,next_follow_up,renewal_signal,last_whatsapp_at,whatsapp_msgs_30d,needs,offers,needs_note,offers_note").range(f, t)),
       fetchAll<Call>((f, t) => sb.from("fw_calls").select("id,title,call_date,topic").order("call_date", { ascending: false }).range(f, t)),
@@ -40,6 +42,8 @@ export async function GET(req: NextRequest) {
       fetchAll<Renewal>((f, t) => sb.from("fw_renewals").select("email,cycle_expires,status,reminded_at,last_reply_at,note,updated_at").range(f, t)),
       fetchAll<Win>((f, t) => sb.from("fw_wins").select("id,member_email,member_name,kind,title,detail,amount_inr,happened_on,source,source_ref,status,testimonial_ok,spotlighted_at,created_at").neq("status", "hidden").order("happened_on", { ascending: false }).range(f, t)),
       fetchAll<Intro>((f, t) => sb.from("fw_intros").select("id,need_email,helper_email,topic,reason,status,chat_id,created_at,updated_at").order("created_at", { ascending: false }).range(f, t)),
+      fetchAll<GroupDay>((f, t) => sb.from("fw_group_daily").select("day,chat_id,chat_name,messages,member_messages,founder_messages,sender_emails,other_senders").gte("day", addDays(istDayKey(), -60)).order("day").range(f, t)),
+      fetchAll<Question>((f, t) => sb.from("fw_group_questions").select("id,chat_id,chat_name,message_id,sender_email,sender_name,question,asked_at,status,answered_at,answered_by").gte("asked_at", addDays(istDayKey(), -60)).order("asked_at", { ascending: false }).range(f, t)),
     ])
 
     // Paid memberships, earliest first: member number decides the cohort,
@@ -148,6 +152,8 @@ export async function GET(req: NextRequest) {
       sessions: calls.map(c => ({ ...c, attended: attendCount.get(c.id) ?? 0, invited: invitedBySession.get(c.id) ?? 0, speakersOnly: (attendCount.get(c.id) ?? 0) > 0 && !fullCount.has(c.id) })),
       wins,
       intros,
+      groupDaily,
+      questions,
       outreach: outreach.map(o => ({ ...o, ...(statsFor.get(o.id) ?? { read: 0, replied: 0 }) })),
       leads: {
         total: leads.length,

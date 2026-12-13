@@ -87,6 +87,8 @@ export const WIN_KIND: Record<string, { label: string; emoji: string }> = {
   other: { label: 'Other', emoji: '✨' },
 }
 export type Intro = { id: string; need_email: string; helper_email: string; topic: string; reason: string | null; status: string; chat_id: string | null; created_at: string; updated_at: string }
+export type GroupDay = { day: string; chat_id: string; chat_name: string | null; messages: number; member_messages: number; founder_messages: number; sender_emails: string[]; other_senders: number }
+export type Question = { id: string; chat_id: string; chat_name: string | null; message_id: string; sender_email: string | null; sender_name: string | null; question: string; asked_at: string; status: string; answered_at: string | null; answered_by: string | null }
 export type Overview = {
   today: string
   nextSession: string
@@ -95,6 +97,8 @@ export type Overview = {
   outreach: Outreach[]
   wins?: Win[]
   intros?: Intro[]
+  groupDaily?: GroupDay[]
+  questions?: Question[]
   leads: { total: number; newThisWeek: number; hotUncalled: number }
 }
 
@@ -102,6 +106,9 @@ export type Overview = {
 const DAY = 86_400_000
 export function daysBetween(fromDay: string, toDay: string): number {
   return Math.round((new Date(toDay + 'T00:00:00Z').getTime() - new Date(fromDay + 'T00:00:00Z').getTime()) / DAY)
+}
+export function addDay(day: string, n: number): string {
+  return new Date(new Date(day + 'T00:00:00Z').getTime() + n * DAY).toISOString().slice(0, 10)
 }
 export function fmtDay(day: string | null | undefined): string {
   if (!day) return '—'

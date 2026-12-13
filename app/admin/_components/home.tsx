@@ -3,7 +3,7 @@
 import { Card, Empty, Kpi, SectionTitle, daysBetween, fmtDay, fmtWhen, healthOf, KIND_LABEL, pct, WIN_KIND, type Overview } from './shared'
 import type { MemberFilter } from './members'
 
-export type Section = 'home' | 'members' | 'renewals' | 'wins' | 'help' | 'leads' | 'outreach' | 'sessions'
+export type Section = 'home' | 'members' | 'renewals' | 'wins' | 'help' | 'pulse' | 'leads' | 'outreach' | 'sessions'
 
 export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: MemberFilter) => void }) {
   const { members, today } = data
@@ -18,9 +18,11 @@ export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: M
   const toReview = (data.wins ?? []).filter(w => w.status === 'suggested').length
   const recent = data.outreach.slice(0, 5)
 
+  const openQs = (data.questions ?? []).filter(q => q.status === 'open')
   const attention = [
-    ...expired.map(m => ({ m, why: `Membership expired ${fmtDay(m.expires)}`, tone: 'red' })),
-    ...renewals.map(m => ({ m, why: `Renews ${fmtDay(m.expires)}`, tone: 'amber' })),
+    ...expired.map(m => ({ key: m.email + 'x', who: m.name, why: `Membership expired ${fmtDay(m.expires)}`, tone: 'red' })),
+    ...openQs.slice(0, 3).map(q => ({ key: q.id, who: q.sender_name ?? 'Member', why: `Question unanswered since ${fmtDay(q.asked_at.slice(0, 10))}`, tone: 'red' })),
+    ...renewals.map(m => ({ key: m.email + 'r', who: m.name, why: `Renews ${fmtDay(m.expires)}`, tone: 'amber' })),
   ].slice(0, 8)
 
   return (
@@ -87,14 +89,14 @@ export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: M
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Card className="p-5">
           <h2 className="text-sm font-semibold text-neutral-900">Needs attention</h2>
-          <p className="mb-3 text-xs text-neutral-500">Renewals and expired memberships</p>
+          <p className="mb-3 text-xs text-neutral-500">Expired memberships, unanswered questions and renewals</p>
           {attention.length === 0 ? (
             <Empty>Nothing urgent.</Empty>
           ) : (
             <ul className="divide-y divide-neutral-100">
-              {attention.map(({ m, why, tone }) => (
-                <li key={m.email + why} className="flex items-center justify-between py-2 text-sm">
-                  <span className="font-medium text-neutral-800">{m.name}</span>
+              {attention.map(({ key, who, why, tone }) => (
+                <li key={key} className="flex items-center justify-between py-2 text-sm">
+                  <span className="font-medium text-neutral-800">{who}</span>
                   <span className={tone === 'red' ? 'text-red-600' : 'text-amber-600'}>{why}</span>
                 </li>
               ))}
