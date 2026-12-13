@@ -69,12 +69,26 @@ export type Outreach = {
   id: string; kind: string; title: string | null; message: string; audience: string | null; category: string | null
   recipients_count: number; replies: number; reactions: number; sent_at: string; session_id: string | null; read: number; replied: number
 }
+export type Win = {
+  id: string; member_email: string | null; member_name: string; kind: string; title: string; detail: string | null
+  amount_inr: number | null; happened_on: string; source: string; source_ref: string | null; status: 'suggested' | 'confirmed' | 'hidden' | string
+  testimonial_ok: boolean; spotlighted_at: string | null; created_at: string
+}
+export const WIN_KIND: Record<string, { label: string; emoji: string }> = {
+  first_customer: { label: 'First customer', emoji: '🎯' },
+  revenue: { label: 'Revenue', emoji: '💰' },
+  launch: { label: 'Launch', emoji: '🚀' },
+  shipped: { label: 'Shipped', emoji: '📦' },
+  milestone: { label: 'Milestone', emoji: '🏁' },
+  other: { label: 'Other', emoji: '✨' },
+}
 export type Overview = {
   today: string
   nextSession: string
   members: Member[]
   sessions: Session[]
   outreach: Outreach[]
+  wins?: Win[]
   leads: { total: number; newThisWeek: number; hotUncalled: number }
 }
 

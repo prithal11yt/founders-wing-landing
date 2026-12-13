@@ -1,25 +1,27 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { Home as HomeIcon, LogOut, Megaphone, RefreshCw, RotateCcw, Users, UserPlus, Video } from 'lucide-react'
+import { Home as HomeIcon, LogOut, Megaphone, RefreshCw, RotateCcw, Trophy, Users, UserPlus, Video } from 'lucide-react'
 import { Home, type Section } from './_components/home'
 import { Members, type MemberFilter } from './_components/members'
 import { Leads } from './_components/leads'
 import { Outreach } from './_components/outreach'
 import { Sessions } from './_components/sessions'
 import { Renewals } from './_components/renewals'
-import type { Overview, Renewal } from './_components/shared'
+import { Wins } from './_components/wins'
+import type { Overview, Renewal, Win } from './_components/shared'
 
 const NAV: { key: Section; label: string; icon: typeof HomeIcon }[] = [
   { key: 'home', label: 'Today', icon: HomeIcon },
   { key: 'members', label: 'Members', icon: Users },
   { key: 'renewals', label: 'Renewals', icon: RotateCcw },
+  { key: 'wins', label: 'Wins', icon: Trophy },
   { key: 'leads', label: 'Leads', icon: UserPlus },
   { key: 'outreach', label: 'Outreach', icon: Megaphone },
   { key: 'sessions', label: 'Sessions', icon: Video },
 ]
 
-/** Founder dashboard: one page, six sections. Founder-only login. */
+/** Founder dashboard: one page, seven sections. Founder-only login. */
 export default function AdminPage() {
   const [authed, setAuthed] = useState<boolean | null>(null)
   const [data, setData] = useState<Overview | null>(null)
@@ -53,6 +55,15 @@ export default function AdminPage() {
   useEffect(() => { if (authed) load() }, [authed, load])
 
   const go = (s: Section, f?: MemberFilter) => { if (f) setMemberFilter(f); setSection(s) }
+
+  // Wins: add, update in place, or drop when hidden.
+  const setWin = (win: Win, created?: boolean) =>
+    setData(d => {
+      if (!d) return d
+      const rest = (d.wins ?? []).filter(w => w.id !== win.id)
+      const wins = win.status === 'hidden' ? rest : created ? [win, ...rest] : (d.wins ?? []).map(w => (w.id === win.id ? win : w))
+      return { ...d, wins }
+    })
 
   // A renewal status change updates the member in place, no reload needed.
   const setRenewal = (email: string, renewal: Renewal) =>
@@ -102,9 +113,11 @@ export default function AdminPage() {
           ) : section === 'home' ? (
             <Home data={data} go={go} />
           ) : section === 'members' ? (
-            <Members members={data.members} today={data.today} filter={memberFilter} setFilter={setMemberFilter} onUnauthorized={signedOut} />
+            <Members members={data.members} wins={data.wins ?? []} today={data.today} filter={memberFilter} setFilter={setMemberFilter} onUnauthorized={signedOut} />
           ) : section === 'renewals' ? (
             <Renewals members={data.members} today={data.today} onChange={setRenewal} onUnauthorized={signedOut} />
+          ) : section === 'wins' ? (
+            <Wins wins={data.wins ?? []} members={data.members} today={data.today} onChange={setWin} onUnauthorized={signedOut} />
           ) : section === 'outreach' ? (
             <Outreach rows={data.outreach} />
           ) : (

@@ -1,9 +1,9 @@
 'use client'
 
-import { Card, Empty, Kpi, SectionTitle, daysBetween, fmtDay, fmtWhen, healthOf, KIND_LABEL, pct, type Overview } from './shared'
+import { Card, Empty, Kpi, SectionTitle, daysBetween, fmtDay, fmtWhen, healthOf, KIND_LABEL, pct, WIN_KIND, type Overview } from './shared'
 import type { MemberFilter } from './members'
 
-export type Section = 'home' | 'members' | 'renewals' | 'leads' | 'outreach' | 'sessions'
+export type Section = 'home' | 'members' | 'renewals' | 'wins' | 'leads' | 'outreach' | 'sessions'
 
 export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: MemberFilter) => void }) {
   const { members, today } = data
@@ -14,6 +14,8 @@ export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: M
   const avgHealth = members.length ? Math.round(scored.reduce((s, x) => s + x.h.score, 0) / members.length) : 0
   const lowest = [...scored].sort((a, b) => a.h.score - b.h.score).slice(0, 5)
   const lastSession = data.sessions[0]
+  const recentWins = (data.wins ?? []).filter(w => w.status === 'confirmed').slice(0, 4)
+  const toReview = (data.wins ?? []).filter(w => w.status === 'suggested').length
   const recent = data.outreach.slice(0, 5)
 
   const attention = [
@@ -60,6 +62,26 @@ export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: M
             </li>
           ))}
         </ul>
+      </Card>
+
+      <Card className="mt-6 p-5">
+        <div className="mb-3 flex items-center justify-between">
+          <div>
+            <h2 className="text-sm font-semibold text-neutral-900">Recent wins</h2>
+            <p className="text-xs text-neutral-500">{toReview ? `${toReview} suggested by Claude to review` : 'From the groups, session notes and your own entries'}</p>
+          </div>
+          <button onClick={() => go('wins')} className="text-xs font-medium text-neutral-500 hover:text-neutral-900">Wins board →</button>
+        </div>
+        {recentWins.length === 0 ? <Empty>No confirmed wins yet.</Empty> : (
+          <ul className="divide-y divide-neutral-100">
+            {recentWins.map(w => (
+              <li key={w.id} className="flex items-center justify-between gap-3 py-1.5 text-sm">
+                <span className="truncate text-neutral-800">{(WIN_KIND[w.kind] ?? WIN_KIND.other).emoji} <span className="font-medium">{w.member_name}</span>: {w.title}</span>
+                <span className="shrink-0 text-xs text-neutral-400">{fmtDay(w.happened_on)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </Card>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">

@@ -3,12 +3,12 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import type React from 'react'
 import { Search, X } from 'lucide-react'
-import { Badge, Card, Chip, Empty, SectionTitle, daysBetween, daysQuiet, fmtDay, fmtWhen, healthOf, KIND_LABEL, phoneDisplay, TIER_LABEL, TIER_TONE, type Member } from './shared'
+import { Badge, Card, Chip, Empty, SectionTitle, daysBetween, daysQuiet, fmtDay, fmtWhen, healthOf, KIND_LABEL, phoneDisplay, TIER_LABEL, TIER_TONE, WIN_KIND, type Member, type Win } from './shared'
 
 export type MemberFilter = 'all' | 'risk' | 'watch' | 'c1' | 'c2' | 'quiet' | 'renewal' | 'never'
 
-export function Members({ members, today, filter, setFilter, onUnauthorized }: {
-  members: Member[]; today: string; filter: MemberFilter; setFilter: (f: MemberFilter) => void; onUnauthorized: () => void
+export function Members({ members, wins, today, filter, setFilter, onUnauthorized }: {
+  members: Member[]; wins: Win[]; today: string; filter: MemberFilter; setFilter: (f: MemberFilter) => void; onUnauthorized: () => void
 }) {
   const [q, setQ] = useState('')
   const [open, setOpen] = useState<Member | null>(null)
@@ -91,7 +91,7 @@ export function Members({ members, today, filter, setFilter, onUnauthorized }: {
         {rows.length === 0 && <div className="p-6"><Empty>No members match.</Empty></div>}
       </Card>
 
-      {open && <MemberDrawer member={open} today={today} onClose={() => setOpen(null)} onUnauthorized={onUnauthorized} />}
+      {open && <MemberDrawer member={open} wins={wins.filter(w => w.status === 'confirmed' && (w.member_email ?? '').toLowerCase() === open.email.toLowerCase())} today={today} onClose={() => setOpen(null)} onUnauthorized={onUnauthorized} />}
     </div>
   )
 }
@@ -106,7 +106,7 @@ type Detail = {
   goals: { goal: string; status: string; set_on: string; result: string | null }[]
 }
 
-function MemberDrawer({ member, today, onClose, onUnauthorized }: { member: Member; today: string; onClose: () => void; onUnauthorized: () => void }) {
+function MemberDrawer({ member, wins, today, onClose, onUnauthorized }: { member: Member; wins: Win[]; today: string; onClose: () => void; onUnauthorized: () => void }) {
   const health = healthOf(member, today)
   const [d, setD] = useState<Detail | null>(null)
   const [err, setErr] = useState('')
@@ -211,6 +211,14 @@ function MemberDrawer({ member, today, onClose, onUnauthorized }: { member: Memb
               </dl>
               {lastKnown.every(([, v]) => !v) && <p className="text-sm text-neutral-400">Nothing recorded.</p>}
             </Block>
+
+            {wins.length > 0 && (
+              <Block title="Wins">
+                <ul className="space-y-1 text-sm text-neutral-700">
+                  {wins.map(w => <li key={w.id}>{(WIN_KIND[w.kind] ?? WIN_KIND.other).emoji} {w.title} <span className="text-neutral-400">· {fmtDay(w.happened_on)}</span></li>)}
+                </ul>
+              </Block>
+            )}
 
             <Block title="Notes">
               {crm?.call_notes ? <pre className="whitespace-pre-wrap font-sans text-sm text-neutral-700">{crm.call_notes}</pre> : <p className="text-sm text-neutral-400">No notes yet.</p>}
