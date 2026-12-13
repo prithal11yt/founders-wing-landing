@@ -25,8 +25,8 @@ Next.js 16 (app router) + React 19 landing page for the Founders Wing AI-first f
 ### Key directories
 - `app/page.tsx` — Main landing page, orchestrates all sections
 - `app/api/waitlist/` — Waitlist form submission → Supabase insert (deduplicates by email)
-- `app/api/leads/` — Protected admin API (custom JWT auth, single authorized user)
-- `app/leads/` — Protected leads dashboard (login + data table with call_status tracking)
+- `app/admin/` — Founder dashboard (single page, founder-only login). `app/leads/` just redirects here.
+- `app/api/admin/` — Dashboard data (`overview`, `member`). `app/api/leads/` — login (`auth`, `verify`) and the leads API.
 - `app/blog/` + `app/[category]/[slug]/` — MDX blog; source files in `content/blog/`, parsed via `lib/blog.ts` using gray-matter + next-mdx-remote
 - `components/` — Section components (challenge-spotlight, meet-founder, faq-section, value-stack, interactive-bento, etc.)
 - `components/mdx/` — MDX-specific render components
@@ -50,17 +50,13 @@ Components use `<ScrollReveal variant="fade-up">` for scroll-triggered animation
 ### Leads dashboard call_status field
 `waitlist_applications` Supabase table has a `call_status` column with values: `not_called | no_answer | callback | not_interested | less_convinced | interested | very_convinced | converted`. The `allowedFields` list in `app/api/leads/update/route.ts` must include any field you want to update — adding a field to the UI without adding it here silently returns 403.
 
-### Team tracker (`/team`, `/admin/team`, `/api/team/*`)
-Daily workspace for the team member (Rohan, community manager, since Dec 2026; was Shreyas) and the founder's view of it. Same auth as leads (`fw_leads_token`; role `team` = `TEAM_EMAIL`/`TEAM_PASSWORD`, role `admin` = Prithal). Everything is logged per action, never as an end-of-day summary:
-- `app/team/page.tsx` — shell with tabs; screens live in `app/team/_components/` (`today`, `leads`, `members`, `sessions`, `whatsapp`, `ideas`, `insights`; `shared.tsx` has types, vocab labels, primitives and the CSS).
-- `app/admin/team/page.tsx` — founder's day-by-day tracker (targets vs actuals, 14-day table, check-in notes, patterns, ideas, targets editor).
-- `lib/server/tracker.ts` — shared server helpers: Supabase client, session, IST date helpers (sessions are Wednesdays), targets loader, tag vocabularies (the API validates tags against these — add new tags here *and* to the label maps in `shared.tsx`).
-- Tables (migration in `supabase/migrations/20261014_team_tracker.sql`): `lead_call_events` (+`note`, `tags`), `fw_member_touchpoints`, `fw_whatsapp_posts`, `fw_ideas`, `fw_daily_checkins`, `fw_settings` (`team_targets`, `twitter_sync`), plus `fw_calls` session fields and `fw_attendance.marked_by`.
-- Twitter outreach leads come from a Google Sheet (`TWITTER_LEADS_SHEET_ID`, default hard-coded); `/api/team/twitter-sync` upserts them into `waitlist_applications` with `heard_from='twitter'` and `source_ref='twitter:@handle'`. It runs on Leads-tab load, throttled to once per 10 min.
-- Daily numbers always count `actor='team'`; anything the admin logs is kept out of the intern's stats.
-- **Removing a team member:** delete `TEAM_EMAIL`/`TEAM_PASSWORD` from `/var/www/fw-site/.env.production` on the VPS (and Vercel), then restart. `verifyToken` only accepts a team session whose email matches the current `TEAM_EMAIL`, so existing sessions end at once. Shreyas left in Dec 2026; since 9 Dec 2026 the team login is Rohan Chaudhari, the community manager.
-- Member contact has one record: `fw_member_touchpoints`. Log it from either the Members tab or the "Log a call" box on `/team/members`; both keep `fw_crm_members.last_contacted` in step through `syncCrmContact`. New call notes or a same-day check-in on `/team/members` also count, once per member per day (`countMemberContactOnce`).
-- Sessions last 7 days from last use, 30 at most, renewed by `/api/leads/verify` (`useSessionKeepAlive`). When one ends, `SessionExpiredOverlay` signs in over the page so unsaved forms survive. Don't swap the page for a login screen on a 401.
+### Founder dashboard (`/admin`, `/api/admin/*`)
+One page for the founder only; there are no human community managers since Dec 2026 and the team tracker, member portal (`/members`, journeys) and `/analytics` were removed. Old tables (`fw_member_touchpoints`, `fw_crm_goals`, `fw_daily_checkins`, `fw_ideas`, etc.) were kept and are shown read-only as "last known" history on member profiles.
+- **Login:** `/api/leads/auth` (cookie `fw_leads_token`), admin role only. `TEAM_EMAIL`/`TEAM_PASSWORD` are ignored and any team token is rejected in `verifyToken`.
+- **Sections** (client-side, `app/admin/_components/`): Today (`home.tsx`), Members CRM with filter chips and a profile drawer (`members.tsx`), Leads (`leads.tsx`, uses `/api/leads/*`), Outreach & posts (`outreach.tsx`), Sessions (`sessions.tsx`). Shared types and primitives in `shared.tsx`.
+- **Data:** `/api/admin/overview` returns everything in one read (members, sessions, outreach, lead counts); `/api/admin/member` returns one profile (GET) and appends a dated note (POST). Helpers in `lib/server/admin.ts`.
+- **Members** = `fw_crm_members` with `membership_status='active'`, joined to paid `fw_memberships` by lower-cased email. Member number = order of first payment; numbers 1–50 are Cohort 1. Expiry = latest payment + 6 months (starter) or 12 months (annual).
+- **Outreach log:** `fw_outreach` (one row per DM campaign, broadcast or group post) and `fw_outreach_recipients` (one row per person, with sent/delivered/read/replied). Written by Claude when it sends through Periskope (see the private `~/founders-wing-ops` folder); `fw_crm_members.last_whatsapp_at` / `whatsapp_msgs_30d` are filled by the same sync. Migration: `supabase/migrations/20261213_outreach_log.sql`.
 
 ### Founder events directory (`/events`, `/api/cron/events`)
 SEO directory of founder and startup events in India. Table `fw_events` (migration in Supabase, RLS on, service role only). Listings are facts plus our own AI summary; never display a source's description.

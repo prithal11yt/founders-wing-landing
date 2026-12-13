@@ -31,9 +31,7 @@ export function FoundingPriceBanner() {
     return () => { cancelled = true; clearInterval(id) }
   }, [])
 
-  if (pathname?.startsWith("/leads") || pathname?.startsWith("/admin") ||
-      pathname?.startsWith("/members") || pathname?.startsWith("/team") ||
-      pathname?.startsWith("/analytics")) return null
+  if (pathname?.startsWith("/leads") || pathname?.startsWith("/admin")) return null
 
   const cls = "fixed top-0 left-0 right-0 z-[70] h-10 md:h-11 flex flex-wrap items-center justify-center gap-x-2 gap-y-0 sm:gap-x-3 bg-black border-b border-white/10 px-4 text-center hover:bg-neutral-900 transition-colors"
 

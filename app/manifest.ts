@@ -1,13 +1,12 @@
 import type { MetadataRoute } from "next"
 
-// PWA manifest — lets members add founderswing.com/members to their
-// home screen and use it like an app.
+// PWA manifest for founderswing.com.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Founders Wing",
     short_name: "Founders Wing",
-    description: "The Founders Wing member portal — goals, Wings, help board and community.",
-    start_url: "/members",
+    description: "Build with AI. Get paid for it. A community for solo builders in India.",
+    start_url: "/",
     display: "standalone",
     background_color: "#06090f",
     theme_color: "#06090f",

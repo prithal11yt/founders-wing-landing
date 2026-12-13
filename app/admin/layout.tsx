@@ -1,16 +1,14 @@
 import type { Metadata, Viewport } from "next"
 
-// Admin app stays dark — override the light site-wide theme color
 export const viewport: Viewport = {
-  themeColor: "#06090f",
+  themeColor: "#fafafa",
 }
 
 export const metadata: Metadata = {
   title: "Founders Wing — Admin",
   description: "Internal admin dashboard",
   robots: { index: false, follow: false },
-  // Own installable app identity, separate from the member portal:
-  // installing from /admin gives an amber "FW Admin" app scoped to /admin.
+  // Own installable app identity: installing from /admin gives an "FW Admin" app.
   manifest: "/admin-manifest.webmanifest",
   icons: {
     apple: "/icons/admin-icon-180.png",

@@ -5,7 +5,7 @@ import { WHATSAPP_URL } from "@/lib/contact"
 
 // Internal tools and the local design preview don't need a sales chat button,
 // and the events directory doesn't show our number at all.
-const HIDDEN_ON = ["/admin", "/leads", "/team", "/members", "/analytics", "/events"]
+const HIDDEN_ON = ["/admin", "/leads", "/events"]
 
 export function WhatsAppButton() {
   const pathname = usePathname()
