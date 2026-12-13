@@ -22,12 +22,46 @@ export type Member = {
   sessionsAttended: number
   lastAttended: string | null
   outreach: { sent: number; read: number; replied: number }
+  attended45?: number
+  lastOutreachAt?: string | null
   lastPaidOn?: string | null
   lastAmountPaise?: number | null
   payments?: number
   renewal?: Renewal
 }
-export type RenewalStatus = 'not_contacted' | 'reminded' | 'interested' | 'said_no'
+// ── Member health (0–100). Keep in step with the definition in ~/founders-wing-ops/CLAUDE.md ──
+// Sessions attended in the last 45 days   up to 40  (0 → 0, 1 → 20, 2 → 30, 3+ → 40)
+// Last WhatsApp message (groups or DM)    up to 35  (≤7d 35, ≤14d 25, ≤30d 15, older/never 0)
+// Replies to Claude's messages            up to 15  (any reply 15; nothing sent yet 8; sent, no reply 0)
+// Recent contact or new member            up to 10  (joined in the last 30 days, or contacted in the last 30)
+// Tiers: 60+ healthy, 30–59 watch, under 30 at risk.
+export type Health = { score: number; tier: 'healthy' | 'watch' | 'at_risk'; parts: { label: string; points: number; max: number; why: string }[] }
+export function healthOf(m: Member, today: string): Health {
+  const n = m.attended45 ?? 0
+  const sessions = n >= 3 ? 40 : n === 2 ? 30 : n === 1 ? 20 : 0
+  const wa = m.lastWhatsapp ? daysBetween(m.lastWhatsapp.slice(0, 10), today) : null
+  const whatsapp = wa == null ? 0 : wa <= 7 ? 35 : wa <= 14 ? 25 : wa <= 30 ? 15 : 0
+  const replies = m.outreach.replied > 0 ? 15 : m.outreach.sent === 0 ? 8 : 0
+  const joinedDays = m.paidOn ? daysBetween(m.paidOn, today) : 999
+  const lastTouch = [m.lastContacted, m.lastOutreachAt?.slice(0, 10)].filter(Boolean).sort().pop()
+  const touched = lastTouch ? daysBetween(lastTouch, today) <= 30 : false
+  const contact = joinedDays <= 30 || touched ? 10 : 0
+  const score = sessions + whatsapp + replies + contact
+  return {
+    score,
+    tier: score >= 60 ? 'healthy' : score >= 30 ? 'watch' : 'at_risk',
+    parts: [
+      { label: 'Sessions', points: sessions, max: 40, why: `${n} in the last 45 days` },
+      { label: 'WhatsApp', points: whatsapp, max: 35, why: wa == null ? 'no message seen yet' : `last message ${wa}d ago` },
+      { label: 'Replies', points: replies, max: 15, why: m.outreach.sent === 0 ? 'nothing sent yet' : `${m.outreach.replied} of ${m.outreach.sent} replied` },
+      { label: 'Contact', points: contact, max: 10, why: joinedDays <= 30 ? 'new member' : touched ? 'contacted in the last 30 days' : 'no contact in 30+ days' },
+    ],
+  }
+}
+export const TIER_LABEL = { healthy: 'Healthy', watch: 'Watch', at_risk: 'At risk' } as const
+export const TIER_TONE = { healthy: 'green', watch: 'amber', at_risk: 'red' } as const
+
+export type RenewalStatus ='not_contacted' | 'reminded' | 'interested' | 'said_no'
 export type Renewal = { status: RenewalStatus | string; remindedAt: string | null; lastReplyAt: string | null; note: string | null }
 export const inr = (paise: number | null | undefined) => (paise == null ? '—' : `₹${Math.round(paise / 100).toLocaleString('en-IN')}`)
 export type Session = { id: string; title: string; call_date: string; topic: string | null; attended: number; invited: number; speakersOnly?: boolean }
