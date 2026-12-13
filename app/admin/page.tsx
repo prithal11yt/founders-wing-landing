@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { Home as HomeIcon, LogOut, Megaphone, RefreshCw, RotateCcw, Trophy, Users, UserPlus, Video } from 'lucide-react'
+import { Handshake, Home as HomeIcon, LogOut, Megaphone, RefreshCw, RotateCcw, Trophy, Users, UserPlus, Video } from 'lucide-react'
 import { Home, type Section } from './_components/home'
 import { Members, type MemberFilter } from './_components/members'
 import { Leads } from './_components/leads'
@@ -9,19 +9,21 @@ import { Outreach } from './_components/outreach'
 import { Sessions } from './_components/sessions'
 import { Renewals } from './_components/renewals'
 import { Wins } from './_components/wins'
-import type { Overview, Renewal, Win } from './_components/shared'
+import { Help } from './_components/help'
+import type { Intro, Member, Overview, Renewal, Win } from './_components/shared'
 
 const NAV: { key: Section; label: string; icon: typeof HomeIcon }[] = [
   { key: 'home', label: 'Today', icon: HomeIcon },
   { key: 'members', label: 'Members', icon: Users },
   { key: 'renewals', label: 'Renewals', icon: RotateCcw },
   { key: 'wins', label: 'Wins', icon: Trophy },
+  { key: 'help', label: 'Help matching', icon: Handshake },
   { key: 'leads', label: 'Leads', icon: UserPlus },
   { key: 'outreach', label: 'Outreach', icon: Megaphone },
   { key: 'sessions', label: 'Sessions', icon: Video },
 ]
 
-/** Founder dashboard: one page, seven sections. Founder-only login. */
+/** Founder dashboard: one page, eight sections. Founder-only login. */
 export default function AdminPage() {
   const [authed, setAuthed] = useState<boolean | null>(null)
   const [data, setData] = useState<Overview | null>(null)
@@ -64,6 +66,11 @@ export default function AdminPage() {
       const wins = win.status === 'hidden' ? rest : created ? [win, ...rest] : (d.wins ?? []).map(w => (w.id === win.id ? win : w))
       return { ...d, wins }
     })
+
+  const setIntro = (intro: Intro, created?: boolean) =>
+    setData(d => (d ? { ...d, intros: created ? [intro, ...(d.intros ?? [])] : (d.intros ?? []).map(i => (i.id === intro.id ? intro : i)) } : d))
+  const patchMember = (email: string, fields: Partial<Member>) =>
+    setData(d => (d ? { ...d, members: d.members.map(m => (m.email === email ? { ...m, ...fields } : m)) } : d))
 
   // A renewal status change updates the member in place, no reload needed.
   const setRenewal = (email: string, renewal: Renewal) =>
@@ -113,9 +120,11 @@ export default function AdminPage() {
           ) : section === 'home' ? (
             <Home data={data} go={go} />
           ) : section === 'members' ? (
-            <Members members={data.members} wins={data.wins ?? []} today={data.today} filter={memberFilter} setFilter={setMemberFilter} onUnauthorized={signedOut} />
+            <Members members={data.members} wins={data.wins ?? []} today={data.today} filter={memberFilter} setFilter={setMemberFilter} onMemberChange={patchMember} onUnauthorized={signedOut} />
           ) : section === 'renewals' ? (
             <Renewals members={data.members} today={data.today} onChange={setRenewal} onUnauthorized={signedOut} />
+          ) : section === 'help' ? (
+            <Help members={data.members} intros={data.intros ?? []} today={data.today} onIntro={setIntro} onUnauthorized={signedOut} />
           ) : section === 'wins' ? (
             <Wins wins={data.wins ?? []} members={data.members} today={data.today} onChange={setWin} onUnauthorized={signedOut} />
           ) : section === 'outreach' ? (

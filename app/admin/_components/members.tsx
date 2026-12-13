@@ -3,12 +3,13 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import type React from 'react'
 import { Search, X } from 'lucide-react'
+import { HELP_TAGS, type HelpTag } from '@/lib/help-tags'
 import { Badge, Card, Chip, Empty, SectionTitle, daysBetween, daysQuiet, fmtDay, fmtWhen, healthOf, KIND_LABEL, phoneDisplay, TIER_LABEL, TIER_TONE, WIN_KIND, type Member, type Win } from './shared'
 
 export type MemberFilter = 'all' | 'risk' | 'watch' | 'c1' | 'c2' | 'quiet' | 'renewal' | 'never'
 
-export function Members({ members, wins, today, filter, setFilter, onUnauthorized }: {
-  members: Member[]; wins: Win[]; today: string; filter: MemberFilter; setFilter: (f: MemberFilter) => void; onUnauthorized: () => void
+export function Members({ members, wins, today, filter, setFilter, onMemberChange, onUnauthorized }: {
+  members: Member[]; wins: Win[]; today: string; onMemberChange: (email: string, fields: Partial<Member>) => void; filter: MemberFilter; setFilter: (f: MemberFilter) => void; onUnauthorized: () => void
 }) {
   const [q, setQ] = useState('')
   const [open, setOpen] = useState<Member | null>(null)
@@ -91,7 +92,7 @@ export function Members({ members, wins, today, filter, setFilter, onUnauthorize
         {rows.length === 0 && <div className="p-6"><Empty>No members match.</Empty></div>}
       </Card>
 
-      {open && <MemberDrawer member={open} wins={wins.filter(w => w.status === 'confirmed' && (w.member_email ?? '').toLowerCase() === open.email.toLowerCase())} today={today} onClose={() => setOpen(null)} onUnauthorized={onUnauthorized} />}
+      {open && <MemberDrawer member={members.find(x => x.email === open.email) ?? open} onMemberChange={onMemberChange} wins={wins.filter(w => w.status === 'confirmed' && (w.member_email ?? '').toLowerCase() === open.email.toLowerCase())} today={today} onClose={() => setOpen(null)} onUnauthorized={onUnauthorized} />}
     </div>
   )
 }
@@ -106,7 +107,7 @@ type Detail = {
   goals: { goal: string; status: string; set_on: string; result: string | null }[]
 }
 
-function MemberDrawer({ member, wins, today, onClose, onUnauthorized }: { member: Member; wins: Win[]; today: string; onClose: () => void; onUnauthorized: () => void }) {
+function MemberDrawer({ member, wins, today, onClose, onMemberChange, onUnauthorized }: { member: Member; wins: Win[]; today: string; onClose: () => void; onMemberChange: (email: string, fields: Partial<Member>) => void; onUnauthorized: () => void }) {
   const health = healthOf(member, today)
   const [d, setD] = useState<Detail | null>(null)
   const [err, setErr] = useState('')
@@ -131,6 +132,14 @@ function MemberDrawer({ member, wins, today, onClose, onUnauthorized }: { member
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
+
+  async function saveTags(fields: { needs?: string[]; offers?: string[] }) {
+    const r = await fetch('/api/admin/member', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: member.email, ...fields }) })
+    if (r.status === 401) return onUnauthorized()
+    const j = await r.json()
+    if (!r.ok) return alert(j.error || 'Save failed')
+    onMemberChange(member.email, { needs: j.needs, offers: j.offers })
+  }
 
   async function addNote() {
     if (!note.trim()) return
@@ -220,6 +229,12 @@ function MemberDrawer({ member, wins, today, onClose, onUnauthorized }: { member
               </Block>
             )}
 
+            <Block title="Help" sub="What they need help with and can offer others. Used for help matching.">
+              <HelpTags label="Needs" value={member.needs ?? []} note={member.needsNote} onSave={v => saveTags({ needs: v })} />
+              <div className="h-3" />
+              <HelpTags label="Can offer" value={member.offers ?? []} note={member.offersNote} onSave={v => saveTags({ offers: v })} />
+            </Block>
+
             <Block title="Notes">
               {crm?.call_notes ? <pre className="whitespace-pre-wrap font-sans text-sm text-neutral-700">{crm.call_notes}</pre> : <p className="text-sm text-neutral-400">No notes yet.</p>}
               <div className="mt-3 flex gap-2">
@@ -273,6 +288,21 @@ function MemberDrawer({ member, wins, today, onClose, onUnauthorized }: { member
           </div>
         )}
       </aside>
+    </div>
+  )
+}
+
+function HelpTags({ label, value, note, onSave }: { label: string; value: string[]; note?: string | null; onSave: (v: string[]) => void }) {
+  const toggle = (t: string) => onSave(value.includes(t) ? value.filter(x => x !== t) : [...value, t])
+  return (
+    <div>
+      <div className="mb-1.5 text-xs font-medium text-neutral-500">{label}</div>
+      <div className="flex flex-wrap gap-1.5">
+        {(Object.keys(HELP_TAGS) as HelpTag[]).map(t => (
+          <button key={t} onClick={() => toggle(t)} className={`rounded-full border px-2 py-0.5 text-[11px] ${value.includes(t) ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-neutral-200 text-neutral-500 hover:border-neutral-400'}`}>{HELP_TAGS[t]}</button>
+        ))}
+      </div>
+      {note && <p className="mt-1.5 text-[11px] italic text-neutral-400">From their profile: “{note}”</p>}
     </div>
   )
 }
