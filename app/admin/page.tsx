@@ -1,23 +1,25 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { Home as HomeIcon, LogOut, Megaphone, RefreshCw, Users, UserPlus, Video } from 'lucide-react'
+import { Home as HomeIcon, LogOut, Megaphone, RefreshCw, RotateCcw, Users, UserPlus, Video } from 'lucide-react'
 import { Home, type Section } from './_components/home'
 import { Members, type MemberFilter } from './_components/members'
 import { Leads } from './_components/leads'
 import { Outreach } from './_components/outreach'
 import { Sessions } from './_components/sessions'
-import type { Overview } from './_components/shared'
+import { Renewals } from './_components/renewals'
+import type { Overview, Renewal } from './_components/shared'
 
 const NAV: { key: Section; label: string; icon: typeof HomeIcon }[] = [
   { key: 'home', label: 'Today', icon: HomeIcon },
   { key: 'members', label: 'Members', icon: Users },
+  { key: 'renewals', label: 'Renewals', icon: RotateCcw },
   { key: 'leads', label: 'Leads', icon: UserPlus },
   { key: 'outreach', label: 'Outreach', icon: Megaphone },
   { key: 'sessions', label: 'Sessions', icon: Video },
 ]
 
-/** Founder dashboard: one page, five sections. Founder-only login. */
+/** Founder dashboard: one page, six sections. Founder-only login. */
 export default function AdminPage() {
   const [authed, setAuthed] = useState<boolean | null>(null)
   const [data, setData] = useState<Overview | null>(null)
@@ -51,6 +53,10 @@ export default function AdminPage() {
   useEffect(() => { if (authed) load() }, [authed, load])
 
   const go = (s: Section, f?: MemberFilter) => { if (f) setMemberFilter(f); setSection(s) }
+
+  // A renewal status change updates the member in place, no reload needed.
+  const setRenewal = (email: string, renewal: Renewal) =>
+    setData(d => (d ? { ...d, members: d.members.map(m => (m.email === email ? { ...m, renewal } : m)) } : d))
 
   async function logout() {
     await fetch('/api/leads/auth', { method: 'DELETE' })
@@ -97,6 +103,8 @@ export default function AdminPage() {
             <Home data={data} go={go} />
           ) : section === 'members' ? (
             <Members members={data.members} today={data.today} filter={memberFilter} setFilter={setMemberFilter} onUnauthorized={signedOut} />
+          ) : section === 'renewals' ? (
+            <Renewals members={data.members} today={data.today} onChange={setRenewal} onUnauthorized={signedOut} />
           ) : section === 'outreach' ? (
             <Outreach rows={data.outreach} />
           ) : (
