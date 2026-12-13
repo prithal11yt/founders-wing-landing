@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@supabase/supabase-js"
 import { getSession } from "../verify/route"
-import { fetchAll } from "@/lib/server/tracker"
+import { fetchAll } from "@/lib/server/admin"
 
 function getSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL

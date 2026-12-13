@@ -76,19 +76,13 @@ export function setSessionCookie(response: NextResponse, account: { email: strin
   })
 }
 
+// Founder-only since Dec 2026: there is no team login any more, so only the
+// admin account can sign in. TEAM_EMAIL/TEAM_PASSWORD are ignored.
 export function resolveRole(email: string, password: string): { email: string; role: LeadsRole } | null {
   const adminPassword = process.env.LEADS_PASSWORD
-  const teamEmail = process.env.TEAM_EMAIL
-  const teamPassword = process.env.TEAM_PASSWORD
-
   if (adminPassword && safeEqual(email, ADMIN_EMAIL) && safeEqual(password, adminPassword)) {
     return { email: ADMIN_EMAIL, role: "admin" }
   }
-
-  if (teamEmail && teamPassword && safeEqual(email, teamEmail.toLowerCase()) && safeEqual(password, teamPassword)) {
-    return { email: teamEmail.toLowerCase(), role: "team" }
-  }
-
   return null
 }
 
