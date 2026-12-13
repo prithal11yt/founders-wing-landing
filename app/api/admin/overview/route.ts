@@ -14,6 +14,7 @@ type Call = { id: string; title: string; call_date: string; topic: string | null
 type Attendance = { call_id: string; member_email: string; marked_by: string | null }
 type Outreach = { id: string; kind: string; title: string | null; message: string; audience: string | null; category: string | null; recipients_count: number; replies: number; reactions: number; sent_at: string; session_id: string | null }
 type Recipient = { outreach_id: string; member_email: string | null; status: string }
+type Renewal = { email: string; cycle_expires: string; status: string; reminded_at: string | null; last_reply_at: string | null; note: string | null; updated_at: string }
 
 const norm = (e: string | null | undefined) => (e ?? "").trim().toLowerCase()
 
@@ -24,7 +25,7 @@ export async function GET(req: NextRequest) {
   try {
     const sb = db()
     const today = istDayKey()
-    const [memberships, crm, calls, attendance, outreach, recipients, leads] = await Promise.all([
+    const [memberships, crm, calls, attendance, outreach, recipients, leads, renewals] = await Promise.all([
       fetchAll<Membership>((f, t) => sb.from("fw_memberships").select("email,full_name,whatsapp,plan,amount_paise,status,created_at").order("created_at").range(f, t)),
       fetchAll<Crm>((f, t) => sb.from("fw_crm_members").select("email,preferred_name,membership_status,project_name,building,stage,blocker,last_contacted,next_follow_up,renewal_signal,last_whatsapp_at,whatsapp_msgs_30d").range(f, t)),
       fetchAll<Call>((f, t) => sb.from("fw_calls").select("id,title,call_date,topic").order("call_date", { ascending: false }).range(f, t)),
@@ -33,6 +34,7 @@ export async function GET(req: NextRequest) {
       fetchAll<Recipient>((f, t) => sb.from("fw_outreach_recipients").select("outreach_id,member_email,status").range(f, t)),
       fetchAll<{ id: number; created_at: string; ai_tier: string | null; status: string | null; call_status: string | null; email: string | null }>((f, t) =>
         sb.from("waitlist_applications").select("id,created_at,ai_tier,status,call_status,email").range(f, t)),
+      fetchAll<Renewal>((f, t) => sb.from("fw_renewals").select("email,cycle_expires,status,reminded_at,last_reply_at,note,updated_at").range(f, t)),
     ])
 
     // Paid memberships, earliest first: member number decides the cohort,
@@ -45,6 +47,10 @@ export async function GET(req: NextRequest) {
       if (!firstPaid.has(e)) firstPaid.set(e, m)
       lastPaid.set(e, m)
     }
+    const paymentsBy = new Map<string, number>()
+    for (const m of paid) paymentsBy.set(norm(m.email), (paymentsBy.get(norm(m.email)) ?? 0) + 1)
+    // Renewal state is keyed by member + the expiry of the cycle it is about.
+    const renewalFor = new Map(renewals.map(r => [`${norm(r.email)}|${r.cycle_expires}`, r]))
     const memberNo = new Map<string, number>()
     ;[...firstPaid.keys()].forEach((e, i) => memberNo.set(e, i + 1))
 
@@ -75,13 +81,19 @@ export async function GET(req: NextRequest) {
         const last = lastPaid.get(e)
         const no = memberNo.get(e) ?? null
         const attended = (attendedBy.get(e) ?? []).sort().reverse()
+        const expires = last ? expiresOn(last.created_at, last.plan) : null
+        const r = expires ? renewalFor.get(`${e}|${expires}`) : undefined
         return {
           email: c.email,
           name: c.preferred_name || last?.full_name || first?.full_name || c.email.split("@")[0],
           phone: normalizePhone(last?.whatsapp),
           plan: last?.plan ?? null,
           paidOn: first ? first.created_at.slice(0, 10) : null,
-          expires: last ? expiresOn(last.created_at, last.plan) : null,
+          expires,
+          lastPaidOn: last ? last.created_at.slice(0, 10) : null,
+          lastAmountPaise: last?.amount_paise ?? null,
+          payments: paymentsBy.get(e) ?? 0,
+          renewal: { status: r?.status ?? "not_contacted", remindedAt: r?.reminded_at ?? null, lastReplyAt: r?.last_reply_at ?? null, note: r?.note ?? null },
           memberNo: no,
           cohort: no == null ? null : no <= COHORT_1_SIZE ? 1 : 2,
           building: c.project_name || c.building || null,

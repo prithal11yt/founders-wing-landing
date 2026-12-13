@@ -22,7 +22,14 @@ export type Member = {
   sessionsAttended: number
   lastAttended: string | null
   outreach: { sent: number; read: number; replied: number }
+  lastPaidOn?: string | null
+  lastAmountPaise?: number | null
+  payments?: number
+  renewal?: Renewal
 }
+export type RenewalStatus = 'not_contacted' | 'reminded' | 'interested' | 'said_no'
+export type Renewal = { status: RenewalStatus | string; remindedAt: string | null; lastReplyAt: string | null; note: string | null }
+export const inr = (paise: number | null | undefined) => (paise == null ? '—' : `₹${Math.round(paise / 100).toLocaleString('en-IN')}`)
 export type Session = { id: string; title: string; call_date: string; topic: string | null; attended: number; invited: number; speakersOnly?: boolean }
 export type Outreach = {
   id: string; kind: string; title: string | null; message: string; audience: string | null; category: string | null

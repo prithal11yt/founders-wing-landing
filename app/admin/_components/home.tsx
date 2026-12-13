@@ -3,7 +3,7 @@
 import { Card, Empty, Kpi, SectionTitle, daysBetween, daysQuiet, fmtDay, fmtWhen, KIND_LABEL, pct, type Overview } from './shared'
 import type { MemberFilter } from './members'
 
-export type Section = 'home' | 'members' | 'leads' | 'outreach' | 'sessions'
+export type Section = 'home' | 'members' | 'renewals' | 'leads' | 'outreach' | 'sessions'
 
 export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: MemberFilter) => void }) {
   const { members, today } = data
@@ -24,7 +24,7 @@ export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: M
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Kpi label="Active members" value={members.length} onClick={() => go('members', 'all')} />
-        <Kpi label="Renewals in 30 days" value={renewals.length} tone={renewals.length ? 'warn' : 'default'} hint={expired.length ? `${expired.length} already expired` : undefined} onClick={() => go('members', 'renewal')} />
+        <Kpi label="Renewals in 30 days" value={renewals.length} tone={renewals.length ? 'warn' : 'default'} hint={expired.length ? `${expired.length} already expired` : undefined} onClick={() => go('renewals')} />
         <Kpi label="Quiet 14+ days" value={quiet.length} tone={quiet.length ? 'warn' : 'default'} hint="No message or session seen" onClick={() => go('members', 'quiet')} />
         <Kpi label="Last session" value={lastSession ? lastSession.attended : '—'} hint={lastSession ? `${fmtDay(lastSession.call_date)} · ${lastSession.speakersOnly ? 'spoke' : 'attended'}` : undefined} onClick={() => go('sessions')} />
         <Kpi label="New leads this week" value={data.leads.newThisWeek} hint={data.leads.hotUncalled ? `${data.leads.hotUncalled} hot, not called` : undefined} onClick={() => go('leads')} />

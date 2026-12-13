@@ -30,6 +30,7 @@ export function istDayKey(d: Date | string | number = Date.now()): string {
   const t = typeof d === "number" ? d : new Date(d).getTime()
   return new Date(t + IST_MS).toISOString().slice(0, 10)
 }
+export const isValidDayKey = (s: unknown): s is string => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s)
 export function addDays(day: string, n: number): string {
   return new Date(new Date(day + "T00:00:00Z").getTime() + n * 86_400_000).toISOString().slice(0, 10)
 }
