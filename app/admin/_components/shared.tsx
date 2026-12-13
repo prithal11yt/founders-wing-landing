@@ -23,6 +23,10 @@ export type Member = {
   lastAttended: string | null
   outreach: { sent: number; read: number; replied: number }
   attended45?: number
+  needs?: string[]
+  offers?: string[]
+  needsNote?: string | null
+  offersNote?: string | null
   lastOutreachAt?: string | null
   lastPaidOn?: string | null
   lastAmountPaise?: number | null
@@ -82,6 +86,7 @@ export const WIN_KIND: Record<string, { label: string; emoji: string }> = {
   milestone: { label: 'Milestone', emoji: '🏁' },
   other: { label: 'Other', emoji: '✨' },
 }
+export type Intro = { id: string; need_email: string; helper_email: string; topic: string; reason: string | null; status: string; chat_id: string | null; created_at: string; updated_at: string }
 export type Overview = {
   today: string
   nextSession: string
@@ -89,6 +94,7 @@ export type Overview = {
   sessions: Session[]
   outreach: Outreach[]
   wins?: Win[]
+  intros?: Intro[]
   leads: { total: number; newThisWeek: number; hotUncalled: number }
 }
 

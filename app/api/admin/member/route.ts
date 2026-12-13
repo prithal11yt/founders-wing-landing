@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server"
 import { bad, db, istDayKey, json, serverError, session, unauthorized } from "@/lib/server/admin"
+import { HELP_TAG_KEYS } from "@/lib/help-tags"
 
 export const dynamic = "force-dynamic"
 
@@ -36,6 +37,27 @@ export async function GET(req: NextRequest) {
     })
   } catch (err) {
     return serverError("admin/member GET", err)
+  }
+}
+
+/** Set a member's help tags. Body: { email, needs?: string[], offers?: string[] } */
+export async function PATCH(req: NextRequest) {
+  if (!session(req)) return unauthorized()
+  try {
+    const { email, needs, offers } = await req.json()
+    if (typeof email !== "string" || !email.trim()) return bad("email required")
+    const ok = (v: unknown) => v === undefined || (Array.isArray(v) && v.length <= 11 && v.every(t => HELP_TAG_KEYS.includes(t)))
+    if (!ok(needs) || !ok(offers)) return bad("needs/offers must be lists of known tags")
+    if (needs === undefined && offers === undefined) return bad("nothing to update")
+    const row: Record<string, unknown> = { help_updated_at: new Date().toISOString(), updated_at: new Date().toISOString(), updated_by: "admin" }
+    if (needs !== undefined) row.needs = [...new Set(needs as string[])]
+    if (offers !== undefined) row.offers = [...new Set(offers as string[])]
+    const { data, error } = await db().from("fw_crm_members").update(row).ilike("email", escapeLike(email.trim())).select("needs,offers").maybeSingle()
+    if (error) throw error
+    if (!data) return json({ error: "Not found" }, 404)
+    return json({ ok: true, needs: data.needs, offers: data.offers })
+  } catch (err) {
+    return serverError("admin/member PATCH", err)
   }
 }
 
