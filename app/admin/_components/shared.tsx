@@ -23,7 +23,7 @@ export type Member = {
   lastAttended: string | null
   outreach: { sent: number; read: number; replied: number }
 }
-export type Session = { id: string; title: string; call_date: string; topic: string | null; attended: number; invited: number }
+export type Session = { id: string; title: string; call_date: string; topic: string | null; attended: number; invited: number; speakersOnly?: boolean }
 export type Outreach = {
   id: string; kind: string; title: string | null; message: string; audience: string | null; category: string | null
   recipients_count: number; replies: number; reactions: number; sent_at: string; session_id: string | null; read: number; replied: number

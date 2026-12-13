@@ -11,7 +11,7 @@ type Crm = {
   last_whatsapp_at: string | null; whatsapp_msgs_30d: number
 }
 type Call = { id: string; title: string; call_date: string; topic: string | null }
-type Attendance = { call_id: string; member_email: string }
+type Attendance = { call_id: string; member_email: string; marked_by: string | null }
 type Outreach = { id: string; kind: string; title: string | null; message: string; audience: string | null; category: string | null; recipients_count: number; replies: number; reactions: number; sent_at: string; session_id: string | null }
 type Recipient = { outreach_id: string; member_email: string | null; status: string }
 
@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
       fetchAll<Membership>((f, t) => sb.from("fw_memberships").select("email,full_name,whatsapp,plan,amount_paise,status,created_at").order("created_at").range(f, t)),
       fetchAll<Crm>((f, t) => sb.from("fw_crm_members").select("email,preferred_name,membership_status,project_name,building,stage,blocker,last_contacted,next_follow_up,renewal_signal,last_whatsapp_at,whatsapp_msgs_30d").range(f, t)),
       fetchAll<Call>((f, t) => sb.from("fw_calls").select("id,title,call_date,topic").order("call_date", { ascending: false }).range(f, t)),
-      fetchAll<Attendance>((f, t) => sb.from("fw_attendance").select("call_id,member_email").range(f, t)),
+      fetchAll<Attendance>((f, t) => sb.from("fw_attendance").select("call_id,member_email,marked_by").range(f, t)),
       fetchAll<Outreach>((f, t) => sb.from("fw_outreach").select("id,kind,title,message,audience,category,recipients_count,replies,reactions,sent_at,session_id").order("sent_at", { ascending: false }).range(f, t)),
       fetchAll<Recipient>((f, t) => sb.from("fw_outreach_recipients").select("outreach_id,member_email,status").range(f, t)),
       fetchAll<{ id: number; created_at: string; ai_tier: string | null; status: string | null; call_status: string | null; email: string | null }>((f, t) =>
@@ -99,7 +99,11 @@ export async function GET(req: NextRequest) {
       .sort((a, b) => (a.memberNo ?? 9999) - (b.memberNo ?? 9999))
 
     const attendCount = new Map<string, number>()
-    for (const a of attendance) attendCount.set(a.call_id, (attendCount.get(a.call_id) ?? 0) + 1)
+    const fullCount = new Set<string>() // calls with at least one row not taken from a transcript
+    for (const a of attendance) {
+      attendCount.set(a.call_id, (attendCount.get(a.call_id) ?? 0) + 1)
+      if (a.marked_by !== "gemini-transcript") fullCount.add(a.call_id)
+    }
     const invitedBySession = new Map<string, number>()
     for (const o of outreach) if (o.session_id && o.kind !== "group_post") invitedBySession.set(o.session_id, (invitedBySession.get(o.session_id) ?? 0) + o.recipients_count)
 
@@ -116,7 +120,7 @@ export async function GET(req: NextRequest) {
       today,
       nextSession: nextSessionDay(today),
       members,
-      sessions: calls.map(c => ({ ...c, attended: attendCount.get(c.id) ?? 0, invited: invitedBySession.get(c.id) ?? 0 })),
+      sessions: calls.map(c => ({ ...c, attended: attendCount.get(c.id) ?? 0, invited: invitedBySession.get(c.id) ?? 0, speakersOnly: (attendCount.get(c.id) ?? 0) > 0 && !fullCount.has(c.id) })),
       outreach: outreach.map(o => ({ ...o, ...(statsFor.get(o.id) ?? { read: 0, replied: 0 }) })),
       leads: {
         total: leads.length,
