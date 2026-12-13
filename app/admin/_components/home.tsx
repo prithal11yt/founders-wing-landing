@@ -3,7 +3,7 @@
 import { Card, Empty, Kpi, SectionTitle, daysBetween, fmtDay, fmtWhen, healthOf, KIND_LABEL, pct, WIN_KIND, type Overview } from './shared'
 import type { MemberFilter } from './members'
 
-export type Section = 'home' | 'members' | 'renewals' | 'wins' | 'help' | 'pulse' | 'leads' | 'outreach' | 'sessions'
+export type Section = 'home' | 'members' | 'renewals' | 'wins' | 'help' | 'pulse' | 'leads' | 'growth' | 'outreach' | 'sessions'
 
 export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: MemberFilter) => void }) {
   const { members, today } = data

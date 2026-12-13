@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { Activity, Handshake, Home as HomeIcon, LogOut, Megaphone, RefreshCw, RotateCcw, Trophy, Users, UserPlus, Video } from 'lucide-react'
+import { Activity, Handshake, Home as HomeIcon, TrendingUp, LogOut, Megaphone, RefreshCw, RotateCcw, Trophy, Users, UserPlus, Video } from 'lucide-react'
 import { Home, type Section } from './_components/home'
 import { Members, type MemberFilter } from './_components/members'
 import { Leads } from './_components/leads'
@@ -11,6 +11,7 @@ import { Renewals } from './_components/renewals'
 import { Wins } from './_components/wins'
 import { Help } from './_components/help'
 import { Pulse } from './_components/pulse'
+import { GrowthView } from './_components/growth'
 import type { Intro, Member, Overview, Question, Renewal, Win } from './_components/shared'
 
 const NAV: { key: Section; label: string; icon: typeof HomeIcon }[] = [
@@ -21,11 +22,12 @@ const NAV: { key: Section; label: string; icon: typeof HomeIcon }[] = [
   { key: 'help', label: 'Help matching', icon: Handshake },
   { key: 'pulse', label: 'Group pulse', icon: Activity },
   { key: 'leads', label: 'Leads', icon: UserPlus },
+  { key: 'growth', label: 'Growth', icon: TrendingUp },
   { key: 'outreach', label: 'Outreach', icon: Megaphone },
   { key: 'sessions', label: 'Sessions', icon: Video },
 ]
 
-/** Founder dashboard: one page, nine sections. Founder-only login. */
+/** Founder dashboard: one page, ten sections. Founder-only login. */
 export default function AdminPage() {
   const [authed, setAuthed] = useState<boolean | null>(null)
   const [data, setData] = useState<Overview | null>(null)
@@ -119,6 +121,8 @@ export default function AdminPage() {
         <main className="mx-auto max-w-6xl p-5 md:p-8">
           {section === 'leads' ? (
             <Leads onUnauthorized={signedOut} />
+          ) : section === 'growth' ? (
+            <GrowthView onUnauthorized={signedOut} goLeads={() => setSection('leads')} />
           ) : !data ? (
             <p className="text-sm text-neutral-400">Loading…</p>
           ) : section === 'home' ? (
