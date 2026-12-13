@@ -23,6 +23,7 @@ export type Member = {
   lastAttended: string | null
   outreach: { sent: number; read: number; replied: number }
   attended45?: number
+  onboarding?: { welcomed: boolean; inGroup: boolean | null; posted: boolean; marks: string[] }
   needs?: string[]
   offers?: string[]
   needsNote?: string | null
@@ -62,7 +63,31 @@ export function healthOf(m: Member, today: string): Health {
     ],
   }
 }
-export const TIER_LABEL = { healthy: 'Healthy', watch: 'Watch', at_risk: 'At risk' } as const
+// ── Onboarding checklist. Auto-ticked from data where possible; the founder can tick the rest. ──
+export const ONBOARDING_STEPS = [
+  { key: 'welcome_dm', label: 'Welcome DM', next: 'Send a welcome DM (/onboard)' },
+  { key: 'in_group', label: 'In the group', next: 'Add them to the cohort WhatsApp group' },
+  { key: 'posted', label: 'Posted intro', next: 'Nudge them to post an intro in the group' },
+  { key: 'profile', label: 'Profile', next: 'Ask what they are building and need (/match)' },
+  { key: 'first_session', label: 'First session', next: 'Invite them to the next live session' },
+] as const
+export type OnboardingStep = (typeof ONBOARDING_STEPS)[number]['key']
+export function onboardingOf(m: Member) {
+  const o = m.onboarding
+  const marks = new Set(o?.marks ?? [])
+  const auto: Record<OnboardingStep, boolean> = {
+    welcome_dm: !!o?.welcomed,
+    in_group: o?.inGroup === true,
+    posted: !!o?.posted,
+    profile: !!m.building || (m.needs ?? []).length > 0 || (m.offers ?? []).length > 0,
+    first_session: m.sessionsAttended > 0,
+  }
+  const steps = ONBOARDING_STEPS.map(s => ({ ...s, auto: auto[s.key], manual: marks.has(s.key), done: auto[s.key] || marks.has(s.key) }))
+  const done = steps.filter(s => s.done).length
+  return { steps, done, total: steps.length, next: steps.find(s => !s.done) ?? null }
+}
+
+export const TIER_LABEL ={ healthy: 'Healthy', watch: 'Watch', at_risk: 'At risk' } as const
 export const TIER_TONE = { healthy: 'green', watch: 'amber', at_risk: 'red' } as const
 
 export type RenewalStatus ='not_contacted' | 'reminded' | 'interested' | 'said_no'
