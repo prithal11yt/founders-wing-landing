@@ -45,6 +45,12 @@ export function Leads({ onUnauthorized }: { onUnauthorized: () => void }) {
   }, [onUnauthorized])
   useEffect(() => { load() }, [load])
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(null) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   async function update(id: number, field: string, value: string | boolean) {
     const r = await fetch('/api/leads/update', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, field, value }) })
     if (r.status === 401) return onUnauthorized()

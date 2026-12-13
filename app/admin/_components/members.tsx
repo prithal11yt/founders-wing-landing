@@ -119,6 +119,12 @@ function MemberDrawer({ member, onClose, onUnauthorized }: { member: Member; onC
     return () => { live = false }
   }, [member.email, onUnauthorized])
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
   async function addNote() {
     if (!note.trim()) return
     setSaving(true)
@@ -176,7 +182,7 @@ function MemberDrawer({ member, onClose, onUnauthorized }: { member: Member; onC
           <div className="space-y-6">
             <Block title="Last known" sub="From the old team CRM and the application. May be out of date.">
               <dl className="grid grid-cols-[110px_1fr] gap-x-3 gap-y-1.5 text-sm">
-                {lastKnown.filter(([, v]) => v).map(([k, v]) => (<Fragment key={k}><dt className="text-neutral-400">{k}</dt><dd className="text-neutral-700">{v}</dd></Fragment>))}
+                {lastKnown.filter(([, v]) => v).map(([k, v]) => (<Fragment key={k}><dt className="text-neutral-400">{k}</dt><dd className="text-neutral-700">{tidy(v)}</dd></Fragment>))}
               </dl>
               {lastKnown.every(([, v]) => !v) && <p className="text-sm text-neutral-400">Nothing recorded.</p>}
             </Block>
@@ -236,6 +242,12 @@ function MemberDrawer({ member, onClose, onUnauthorized }: { member: Member; onC
       </aside>
     </div>
   )
+}
+
+/** Stored vocab values like "finding_users" read as "Finding users". */
+function tidy(v: string | null | undefined): string {
+  if (!v) return ''
+  return /^[a-z]+(_[a-z]+)*$/.test(v) ? (v[0].toUpperCase() + v.slice(1)).replace(/_/g, ' ') : v
 }
 
 function Stat({ label, value }: { label: string; value: React.ReactNode }) {
