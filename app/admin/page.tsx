@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { Activity, Handshake, Home as HomeIcon, ListChecks, TrendingUp, LogOut, Megaphone, RefreshCw, RotateCcw, Trophy, Users, UserPlus, Video } from 'lucide-react'
+import { Activity, Handshake, Star, Home as HomeIcon, ListChecks, TrendingUp, LogOut, Megaphone, RefreshCw, RotateCcw, Trophy, Users, UserPlus, Video } from 'lucide-react'
 import { Home, type Section } from './_components/home'
 import { Members, type MemberFilter } from './_components/members'
 import { Leads } from './_components/leads'
@@ -13,10 +13,12 @@ import { Help } from './_components/help'
 import { Pulse } from './_components/pulse'
 import { GrowthView } from './_components/growth'
 import { Onboarding } from './_components/onboarding'
+import { Priority } from './_components/priority'
 import type { Intro, Member, Overview, Question, Renewal, Win } from './_components/shared'
 
 const NAV: { key: Section; label: string; icon: typeof HomeIcon }[] = [
   { key: 'home', label: 'Today', icon: HomeIcon },
+  { key: 'priority', label: 'Priority', icon: Star },
   { key: 'members', label: 'Members', icon: Users },
   { key: 'onboarding', label: 'Onboarding', icon: ListChecks },
   { key: 'renewals', label: 'Renewals', icon: RotateCcw },
@@ -29,7 +31,7 @@ const NAV: { key: Section; label: string; icon: typeof HomeIcon }[] = [
   { key: 'sessions', label: 'Sessions', icon: Video },
 ]
 
-/** Founder dashboard: one page, eleven sections. Founder-only login. */
+/** Founder dashboard: one page, twelve sections. Founder-only login. */
 export default function AdminPage() {
   const [authed, setAuthed] = useState<boolean | null>(null)
   const [data, setData] = useState<Overview | null>(null)
@@ -129,6 +131,8 @@ export default function AdminPage() {
             <p className="text-sm text-neutral-400">Loading…</p>
           ) : section === 'home' ? (
             <Home data={data} go={go} />
+          ) : section === 'priority' ? (
+            <Priority members={data.members} wins={data.wins ?? []} today={data.today} onMemberChange={patchMember} onUnauthorized={signedOut} />
           ) : section === 'members' ? (
             <Members members={data.members} wins={data.wins ?? []} today={data.today} filter={memberFilter} setFilter={setMemberFilter} onMemberChange={patchMember} onUnauthorized={signedOut} />
           ) : section === 'onboarding' ? (

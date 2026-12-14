@@ -2,11 +2,11 @@
 
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import type React from 'react'
-import { Search, X } from 'lucide-react'
+import { Search, Star, X } from 'lucide-react'
 import { HELP_TAGS, type HelpTag } from '@/lib/help-tags'
-import { Badge, Card, Chip, Empty, SectionTitle, daysBetween, daysQuiet, fmtDay, fmtWhen, healthOf, KIND_LABEL, phoneDisplay, TIER_LABEL, TIER_TONE, WIN_KIND, type Member, type Win } from './shared'
+import { Badge, Card, Chip, Empty, SectionTitle, daysBetween, daysQuiet, fmtDay, fmtWhen, healthOf, KIND_LABEL, phoneDisplay, savePriority, TIER_LABEL, TIER_TONE, WIN_KIND, type Member, type Win } from './shared'
 
-export type MemberFilter = 'all' | 'risk' | 'watch' | 'c1' | 'c2' | 'quiet' | 'renewal' | 'never'
+export type MemberFilter = 'all' | 'priority' | 'risk' | 'watch' | 'c1' | 'c2' | 'quiet' | 'renewal' | 'never'
 
 export function Members({ members, wins, today, filter, setFilter, onMemberChange, onUnauthorized }: {
   members: Member[]; wins: Win[]; today: string; onMemberChange: (email: string, fields: Partial<Member>) => void; filter: MemberFilter; setFilter: (f: MemberFilter) => void; onUnauthorized: () => void
@@ -16,6 +16,7 @@ export function Members({ members, wins, today, filter, setFilter, onMemberChang
 
   const tests: Record<MemberFilter, (m: Member) => boolean> = {
     all: () => true,
+    priority: m => !!m.priority,
     risk: m => healthOf(m, today).tier === 'at_risk',
     watch: m => healthOf(m, today).tier === 'watch',
     c1: m => m.cohort === 1,
@@ -38,6 +39,7 @@ export function Members({ members, wins, today, filter, setFilter, onMemberChang
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <Chip active={filter === 'all'} onClick={() => setFilter('all')} count={counts.all}>All</Chip>
+        <Chip active={filter === 'priority'} onClick={() => setFilter('priority')} count={counts.priority}>★ Priority</Chip>
         <Chip active={filter === 'risk'} onClick={() => setFilter('risk')} count={counts.risk}>At risk</Chip>
         <Chip active={filter === 'watch'} onClick={() => setFilter('watch')} count={counts.watch}>Watch</Chip>
         <Chip active={filter === 'c1'} onClick={() => setFilter('c1')} count={counts.c1}>Cohort 1</Chip>
@@ -72,7 +74,7 @@ export function Members({ members, wins, today, filter, setFilter, onMemberChang
               return (
                 <tr key={m.email} onClick={() => setOpen(m)} className="cursor-pointer hover:bg-neutral-50">
                   <td className="px-4 py-2.5">
-                    <div className="font-medium text-neutral-900">{m.name}</div>
+                    <div className="font-medium text-neutral-900">{m.name}{m.priority && <Star className="ml-1 inline h-3 w-3 fill-amber-400 text-amber-400" />}</div>
                     <div className="text-xs text-neutral-400">{phoneDisplay(m.phone)}</div>
                   </td>
                   <td className="px-3 py-2.5">{(() => { const h = healthOf(m, today); return <Badge tone={TIER_TONE[h.tier]}>{h.score} · {TIER_LABEL[h.tier]}</Badge> })()}</td>
@@ -107,7 +109,7 @@ type Detail = {
   goals: { goal: string; status: string; set_on: string; result: string | null }[]
 }
 
-function MemberDrawer({ member, wins, today, onClose, onMemberChange, onUnauthorized }: { member: Member; wins: Win[]; today: string; onClose: () => void; onMemberChange: (email: string, fields: Partial<Member>) => void; onUnauthorized: () => void }) {
+export function MemberDrawer({ member, wins, today, onClose, onMemberChange, onUnauthorized }: { member: Member; wins: Win[]; today: string; onClose: () => void; onMemberChange: (email: string, fields: Partial<Member>) => void; onUnauthorized: () => void }) {
   const health = healthOf(member, today)
   const [d, setD] = useState<Detail | null>(null)
   const [err, setErr] = useState('')
@@ -175,7 +177,16 @@ function MemberDrawer({ member, wins, today, onClose, onMemberChange, onUnauthor
       <aside onClick={e => e.stopPropagation()} className="h-full w-full max-w-lg overflow-y-auto bg-white p-6 shadow-xl">
         <div className="mb-5 flex items-start justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-neutral-900">{member.name}</h2>
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-neutral-900">
+              {member.name}
+              <button
+                onClick={async () => { const s = await savePriority(member.email, { priority: !member.priority }, onUnauthorized); if (s) onMemberChange(member.email, s) }}
+                title={member.priority ? 'On the priority list. Click to remove' : 'Add to priority members'}
+                className={`rounded-md p-1 ${member.priority ? 'text-amber-500 hover:bg-amber-50' : 'text-neutral-300 hover:bg-neutral-100 hover:text-neutral-500'}`}
+              >
+                <Star className={`h-4 w-4 ${member.priority ? 'fill-current' : ''}`} />
+              </button>
+            </h2>
             <p className="text-sm text-neutral-500">{member.email}</p>
             <p className="text-sm text-neutral-500">{phoneDisplay(member.phone)}</p>
           </div>

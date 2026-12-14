@@ -11,6 +11,7 @@ type Crm = {
   last_whatsapp_at: string | null; whatsapp_msgs_30d: number
   needs: string[] | null; offers: string[] | null; needs_note: string | null; offers_note: string | null
   in_group: boolean | null
+  priority: boolean | null; priority_reason: string | null; priority_focus: string | null; priority_since: string | null
 }
 type Call = { id: string; title: string; call_date: string; topic: string | null }
 type Attendance = { call_id: string; member_email: string; marked_by: string | null }
@@ -33,7 +34,7 @@ export async function GET(req: NextRequest) {
     const today = istDayKey()
     const [memberships, crm, calls, attendance, outreach, recipients, leads, renewals, wins, intros, groupDaily, questions, marks, postedEver] = await Promise.all([
       fetchAll<Membership>((f, t) => sb.from("fw_memberships").select("email,full_name,whatsapp,plan,amount_paise,status,created_at").order("created_at").range(f, t)),
-      fetchAll<Crm>((f, t) => sb.from("fw_crm_members").select("email,preferred_name,membership_status,project_name,building,stage,blocker,last_contacted,next_follow_up,renewal_signal,last_whatsapp_at,whatsapp_msgs_30d,needs,offers,needs_note,offers_note,in_group").range(f, t)),
+      fetchAll<Crm>((f, t) => sb.from("fw_crm_members").select("email,preferred_name,membership_status,project_name,building,stage,blocker,last_contacted,next_follow_up,renewal_signal,last_whatsapp_at,whatsapp_msgs_30d,needs,offers,needs_note,offers_note,in_group,priority,priority_reason,priority_focus,priority_since").range(f, t)),
       fetchAll<Call>((f, t) => sb.from("fw_calls").select("id,title,call_date,topic").order("call_date", { ascending: false }).range(f, t)),
       fetchAll<Attendance>((f, t) => sb.from("fw_attendance").select("call_id,member_email,marked_by").range(f, t)),
       fetchAll<Outreach>((f, t) => sb.from("fw_outreach").select("id,kind,meta,title,message,audience,category,recipients_count,replies,reactions,sent_at,session_id").order("sent_at", { ascending: false }).range(f, t)),
@@ -133,6 +134,10 @@ export async function GET(req: NextRequest) {
           offers: c.offers ?? [],
           needsNote: c.needs_note,
           offersNote: c.offers_note,
+          priority: !!c.priority,
+          priorityReason: c.priority_reason,
+          priorityFocus: c.priority_focus,
+          prioritySince: c.priority_since,
         }
       })
       .sort((a, b) => (a.memberNo ?? 9999) - (b.memberNo ?? 9999))
