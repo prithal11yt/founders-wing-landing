@@ -3,7 +3,7 @@
 import { Card, Empty, Kpi, SectionTitle, daysBetween, fmtDay, fmtWhen, healthOf, KIND_LABEL, pct, WIN_KIND, type Overview } from './shared'
 import type { MemberFilter } from './members'
 
-export type Section = 'home' | 'members' | 'onboarding' | 'renewals' | 'wins' | 'help' | 'pulse' | 'leads' | 'growth' | 'outreach' | 'sessions'
+export type Section = 'home' | 'priority' | 'members' | 'onboarding' | 'renewals' | 'wins' | 'help' | 'pulse' | 'leads' | 'growth' | 'outreach' | 'sessions'
 
 export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: MemberFilter) => void }) {
   const { members, today } = data
@@ -19,7 +19,10 @@ export function Home({ data, go }: { data: Overview; go: (s: Section, filter?: M
   const recent = data.outreach.slice(0, 5)
 
   const openQs = (data.questions ?? []).filter(q => q.status === 'open')
+  const touched = (m: (typeof members)[number]) => [m.lastContacted, m.lastOutreachAt?.slice(0, 10)].filter(Boolean).sort().pop()
+  const priorityDue = members.filter(m => m.priority).filter(m => { const t = touched(m); return !t || daysBetween(t, today) >= 7 })
   const attention = [
+    ...priorityDue.map(m => { const t = touched(m); return { key: m.email + 'p', who: `★ ${m.name}`, why: t ? `Priority · no contact for ${daysBetween(t, today)} days` : 'Priority · never contacted', tone: 'amber' } }),
     ...expired.map(m => ({ key: m.email + 'x', who: m.name, why: `Membership expired ${fmtDay(m.expires)}`, tone: 'red' })),
     ...openQs.slice(0, 3).map(q => ({ key: q.id, who: q.sender_name ?? 'Member', why: `Question unanswered since ${fmtDay(q.asked_at.slice(0, 10))}`, tone: 'red' })),
     ...renewals.map(m => ({ key: m.email + 'r', who: m.name, why: `Renews ${fmtDay(m.expires)}`, tone: 'amber' })),

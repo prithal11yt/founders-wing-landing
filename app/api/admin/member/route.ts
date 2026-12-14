@@ -40,12 +40,16 @@ export async function GET(req: NextRequest) {
   }
 }
 
-/** Set a member's help tags. Body: { email, needs?: string[], offers?: string[] } */
+/** Set a member's help tags or priority.
+    Body: { email, needs?: string[], offers?: string[] } or
+          { email, priority: boolean, priorityReason?: string, priorityFocus?: string } */
 export async function PATCH(req: NextRequest) {
   if (!session(req)) return unauthorized()
   try {
-    const { email, needs, offers } = await req.json()
+    const body = await req.json()
+    const { email, needs, offers } = body
     if (typeof email !== "string" || !email.trim()) return bad("email required")
+    if (body.priority !== undefined || body.priorityReason !== undefined || body.priorityFocus !== undefined) return setPriority(email.trim(), body)
     const ok = (v: unknown) => v === undefined || (Array.isArray(v) && v.length <= 11 && v.every(t => HELP_TAG_KEYS.includes(t)))
     if (!ok(needs) || !ok(offers)) return bad("needs/offers must be lists of known tags")
     if (needs === undefined && offers === undefined) return bad("nothing to update")
@@ -81,4 +85,29 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     return serverError("admin/member POST", err)
   }
+}
+
+const text = (v: unknown) => (typeof v === "string" ? v.trim().slice(0, 500) || null : undefined)
+
+/** Add a member to (or take them off) the priority list, or edit why / what we're helping with. */
+async function setPriority(email: string, body: { priority?: unknown; priorityReason?: unknown; priorityFocus?: unknown }) {
+  if (body.priority !== undefined && typeof body.priority !== "boolean") return bad("priority must be true or false")
+  const sb = db()
+  const { data: row, error } = await sb.from("fw_crm_members").select("email,priority").ilike("email", escapeLike(email)).maybeSingle()
+  if (error) throw error
+  if (!row) return json({ error: "Not found" }, 404)
+  const up: Record<string, unknown> = { updated_at: new Date().toISOString(), updated_by: "admin" }
+  if (body.priority !== undefined) {
+    up.priority = body.priority
+    if (body.priority && !row.priority) up.priority_since = istDayKey()
+  }
+  const reason = text(body.priorityReason)
+  const focus = text(body.priorityFocus)
+  if (reason !== undefined) up.priority_reason = reason
+  if (focus !== undefined) up.priority_focus = focus
+  const { data, error: e2 } = await sb.from("fw_crm_members").update(up).eq("email", row.email).select("priority,priority_reason,priority_focus,priority_since").single()
+  if (e2) throw e2
+  if (body.priority !== undefined && body.priority !== row.priority)
+    await sb.from("fw_crm_history").insert({ email: row.email, field: "priority", old_value: String(!!row.priority), new_value: String(body.priority), reason: reason ?? "Changed on dashboard", changed_by: "admin" })
+  return json({ ok: true, priority: data.priority, priorityReason: data.priority_reason, priorityFocus: data.priority_focus, prioritySince: data.priority_since })
 }

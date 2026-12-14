@@ -33,6 +33,10 @@ export type Member = {
   lastAmountPaise?: number | null
   payments?: number
   renewal?: Renewal
+  priority?: boolean
+  priorityReason?: string | null
+  priorityFocus?: string | null
+  prioritySince?: string | null
 }
 // ── Member health (0–100). Keep in step with the definition in ~/founders-wing-ops/CLAUDE.md ──
 // Sessions attended in the last 45 days   up to 40  (0 → 0, 1 → 20, 2 → 30, 3+ → 40)
@@ -125,6 +129,17 @@ export type Overview = {
   groupDaily?: GroupDay[]
   questions?: Question[]
   leads: { total: number; newThisWeek: number; hotUncalled: number }
+}
+
+export type PriorityFields = { priority?: boolean; priorityReason?: string; priorityFocus?: string }
+
+/** PATCH a member's priority fields; returns the saved values or null on failure. */
+export async function savePriority(email: string, fields: PriorityFields, onUnauthorized: () => void): Promise<Partial<Member> | null> {
+  const r = await fetch('/api/admin/member', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, ...fields }) })
+  if (r.status === 401) { onUnauthorized(); return null }
+  const j = await r.json()
+  if (!r.ok) { alert(j.error || 'Save failed'); return null }
+  return { priority: j.priority, priorityReason: j.priorityReason, priorityFocus: j.priorityFocus, prioritySince: j.prioritySince }
 }
 
 // ── Date helpers (IST) ──
