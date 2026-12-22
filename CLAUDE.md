@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Dev server**: `npm run dev` (runs on port 3001)
 - **Build**: `npm run build`
 - **Lint**: `npm run lint` (eslint)
-- No test framework is configured.
+- **Security tests**: `npm run test:security` (admin login and that every admin/leads API refuses non-founders). No other test framework is configured.
 
 ## Architecture
 
@@ -18,7 +18,7 @@ Next.js 16 (app router) + React 19 landing page for the Founders Wing AI-first f
 - **UI primitives**: shadcn/ui components in `components/ui/`
 - **Headless components**: Radix UI (accordion, dialog, tabs, select, etc.)
 - **Animations**: Framer Motion + custom IntersectionObserver-based `ScrollReveal` component
-- **Forms**: react-hook-form + zod validation
+- **Forms**: plain React state, validated again on the server
 - **Database**: Supabase (table: `waitlist_applications`)
 - **Fonts**: Space Grotesk (display), Inter (body), JetBrains Mono (mono) — loaded via `next/font/google` in `app/layout.tsx`
 
