@@ -70,10 +70,16 @@ export function Home() {
   )
 }
 
-/* Hero: message on the left, the founder intro video on the right.
+/* Hero: message on the left, the launch film on the right.
    The membership card appears only once — in the membership section. */
 function Hero({ count }: { count: number | null }) {
+  const video = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
+  // play() runs inside the tap itself, so phones allow it to start with sound.
+  const play = () => {
+    setPlaying(true)
+    video.current?.play().catch(() => {})
+  }
   return (
     <section className="pt-36 md:pt-44 pb-16 md:pb-24">
       <div className="mx-auto max-w-6xl px-5 grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-14 items-center">
@@ -108,18 +114,21 @@ function Hero({ count }: { count: number | null }) {
 
         <div className="relative">
           <div className="relative rounded-[22px] md:rounded-[26px] overflow-hidden bg-neutral-900 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.4)]" style={{ aspectRatio: '16 / 9' }}>
-            {playing ? (
-              <iframe
-                src="https://www.youtube.com/embed/nIzxuXWG0Pc?autoplay=1&rel=0"
-                title="What is Founders Wing?"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="absolute inset-0 w-full h-full"
-              />
-            ) : (
-              <button onClick={() => setPlaying(true)} aria-label="Play: What is Founders Wing?" className="group absolute inset-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://img.youtube.com/vi/nIzxuXWG0Pc/maxresdefault.jpg" alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+            {/* Self-hosted (13 MB, 1080p). preload="none": nothing downloads until someone presses play. */}
+            <video
+              ref={video}
+              src="/videos/founders-wing-launch.mp4"
+              poster="/videos/founders-wing-launch.jpg"
+              title="What is Founders Wing?"
+              preload="none"
+              playsInline
+              controls={playing}
+              onPlay={() => setPlaying(true)}
+              onEnded={e => { setPlaying(false); e.currentTarget.load() }}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            {!playing && (
+              <button onClick={play} aria-label="Play: What is Founders Wing?" className="group absolute inset-0">
                 <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 md:w-[72px] md:h-[72px] rounded-full bg-white/95 flex items-center justify-center shadow-xl transition-transform duration-300 group-hover:scale-110">
                   <Play className="w-6 h-6 md:w-7 md:h-7 ml-1" style={{ color: ACCENT }} fill="currentColor" />
                 </span>
@@ -129,7 +138,7 @@ function Hero({ count }: { count: number | null }) {
           <div className="mt-4 flex items-center justify-between gap-4 px-1">
             <div>
               <p className="text-[15px] font-medium">What is Founders Wing?</p>
-              <p className="text-sm text-neutral-500">Watch Prithal explain it · 10 min</p>
+              <p className="text-sm text-neutral-500">Watch the launch film · 1 min</p>
             </div>
             <p className="hidden sm:flex items-center gap-1.5 text-sm text-neutral-500">
               <Zap className="w-4 h-4" style={{ color: ACCENT }} /> Live every Wednesday
